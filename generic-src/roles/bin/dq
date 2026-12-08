@@ -1,0 +1,11 @@
+#!/bin/bash
+# Start DQ, @@OWNER@@'s orchestrator session. Everything else is started by DQ.
+#
+# Why: DQ runs under its agent file (fixed rules and tools) with a context cap,
+# and loads its memory from ~/.claude/roles/dq/state.md on start.
+# Usage: ~/.claude/roles/bin/dq     (extra arguments are passed to claude)
+# Edge case: if a session named DQ is already live, this starts a second one.
+# Exit the old DQ first, or run `claude attach DQ`.
+set -euo pipefail
+cd @@WORKSPACE@@
+exec claude -n DQ --agent role-dq --autocompact 150k "$@" "DQ start: load the role-dq skill and run its On start steps."

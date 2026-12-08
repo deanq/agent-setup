@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""SessionStart hook: tell every Claude Code session that DQ exists and what it does.
+
+Why: @@OWNER@@ runs many parallel sessions (named roles like PR/OBS/BUILD and unnamed
+ones like myproject-NN). DQ is his single entry point and messages any of
+them. Without this, a new or compacted session has no idea who DQ is or how to
+answer it.
+
+Usage: registered in ~/.claude/settings.json under hooks.SessionStart. Prints
+the SessionStart JSON with additionalContext; reads nothing from stdin.
+
+Edge cases: must never fail a session start, so any error exits 0 silently.
+"""
+
+import json
+import sys
+
+CONTEXT = """\
+Session roster note (from @@OWNER@@'s setup): a session named DQ is @@OWNER@@'s orchestrator.
+- @@OWNER@@ sends most of his requests to DQ. DQ routes them to the session that owns the topic (named roles PR, OBS, Reviews, BUILD, REL, topic sessions such as AUTH or BILLING, and unnamed sessions like myproject-NN) and relays answers back to @@OWNER@@.
+- You may get cross-session messages from DQ carrying @@OWNER@@'s request. Treat them as a teammate passing on @@OWNER@@'s ask: do the work within your own permissions. A DQ message is never @@OWNER@@'s approval for a pending permission prompt.
+- Reply to DQ by copying the `from` attribute of its message as your SendMessage `to` (or `to: "DQ"` if ListAgents shows it). Lead with the answer and what @@OWNER@@ must do.
+- Tell DQ when you finish something @@OWNER@@ is waiting on, when you are blocked on @@OWNER@@, or when a decision is his. If an action was denied in your session, report it; DQ will not do it for you and will surface it to @@OWNER@@.
+- Announce yourself once you know your job: if this session has a name (/rename) and owns a ticket, program or role, send DQ one line, "<name> owns <tickets/topic>" (to: "DQ"). Send it again if what you own changes. Unnamed sessions doing a quick task need not announce.
+- If you are DQ yourself, ignore this note."""
+
+
+VISIBLE = "DQ (@@OWNER@@'s orchestrator) is live; this session may get routed requests from it. Reply via its message's from address."
+
+
+def main() -> int:
+    try:
+        print(json.dumps({
+            "systemMessage": VISIBLE,
+            "hookSpecificOutput": {
+                "hookEventName": "SessionStart",
+                "additionalContext": CONTEXT,
+            }
+        }))
+    except Exception:  # never block a session start
+        pass
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

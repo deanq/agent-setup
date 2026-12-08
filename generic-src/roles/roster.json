@@ -1,0 +1,42 @@
+{
+  "REL": {
+    "agent": "role-rel",
+    "cwd": "@@WORKSPACE@@",
+    "model": "sonnet",
+    "effort": "medium",
+    "autocompact": "100k",
+    "prompt": "DQ started you. Load the role-rel skill and run its On start steps."
+  },
+  "PR": {
+    "agent": "role-pr",
+    "cwd": "@@WORKSPACE@@",
+    "model": "sonnet",
+    "effort": "medium",
+    "autocompact": "100k",
+    "prompt": "DQ started you. Load the role-pr skill and run its On start steps."
+  },
+  "OBS": {
+    "agent": "role-obs",
+    "cwd": "@@WORKSPACE@@",
+    "model": "opus",
+    "effort": "medium",
+    "autocompact": "100k",
+    "prompt": "DQ started you. Load the role-obs skill and run its On start steps."
+  },
+  "Reviews": {
+    "agent": "role-reviews",
+    "cwd": "@@WORKSPACE@@",
+    "model": "sonnet",
+    "effort": "medium",
+    "autocompact": "100k",
+    "prompt": "DQ started you. Load the role-reviews skill, read ~/.claude/review-queue/HANDOFF.md, and run the On start steps."
+  },
+  "BUILD": {
+    "agent": "role-build",
+    "cwd": "@@BUILD_WORKSPACE@@",
+    "model": "opus",
+    "effort": "medium",
+    "autocompact": "200k",
+    "prompt": "DQ started you. Load the role-build skill, read ~/.claude/roles/build/state.md, and run the On start steps."
+  }
+}

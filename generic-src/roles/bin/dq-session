@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""Start and stop the role sessions DQ manages.
+
+Why: @@OWNER@@ opens only DQ. DQ starts each role as a background Claude Code
+session with a fixed agent, model, effort and context cap, and ends it again.
+Starting fresh each day keeps a monitor's context small; the cap keeps it small.
+
+Usage:  dq-session start NAME   start the role NAME from roster.json, or the
+                                topic NAME from topics/NAME.md
+        dq-session stop NAME    stop (park) a session this script started
+        dq-session list         sessions this script started, and whether live
+        dq-session topics       every topic file, and whether a session is live
+
+Files:  ~/.claude/roles/roster.json     NAME -> agent, cwd, model, effort,
+                                        autocompact, prompt (all required)
+        ~/.claude/roles/topics/NAME.md  a topic's memory; its frontmatter sets
+                                        cwd, model, effort, autocompact
+        ~/.claude/roles/dq/started.json ledger of sessions started here
+
+A role runs under its agent file (fixed tools). A topic runs with full tools
+and is told to read its topic file first; the file, not the session, holds the
+topic between sessions. A roster role wins over a topic file of the same name.
+
+Edge cases:
+- start refuses when a live session already uses NAME (two sessions with one
+  name would both tick and split DQ's messages). An entry with no process is
+  not live.
+- stop refuses any session that is not in the ledger: DQ ends only what it
+  started, never a session @@OWNER@@ opened himself.
+- If the launch output carries no session id, start fails loudly and writes no
+  ledger entry; check `claude agents` by hand.
+Exit code: 0 on success, 1 on a refusal or a failed claude command, 2 on usage.
+"""
+import datetime as dt
+import json
+import os
+import pathlib
+import re
+import subprocess
+import sys
+
+ROLES_DIR = pathlib.Path.home() / ".claude" / "roles"
+ROSTER_PATH = ROLES_DIR / "roster.json"
+LEDGER_PATH = ROLES_DIR / "dq" / "started.json"
+TOPICS_DIR = ROLES_DIR / "topics"
+ROSTER_KEYS = ("agent", "cwd", "model", "effort", "autocompact", "prompt")
+TOPIC_KEYS = ("cwd", "model", "effort", "autocompact")
+TOPIC_PROMPT = (
+    "DQ opened you for the topic {name}. Read your topic file {path} first: it is your only "
+    "memory of earlier work on this topic. Keep it current: write every decision, open item "
+    "and next trigger to it in the same turn. Then tell DQ in one line what you own and what "
+    "is next."
+)
+LAUNCH_ID = re.compile(r"backgrounded\s+\S\s+([0-9a-f]{8})\b")
+
+
+def run_claude(argv, cwd=None):
+    """Run a claude command; return (exit code, stdout and stderr together)."""
+    done = subprocess.run(argv, cwd=cwd, capture_output=True, text=True)
+    return done.returncode, done.stdout + done.stderr
+
+
+def read_json(path):
+    return json.loads(path.read_text()) if path.exists() else {}
+
+
+def write_json(path, data):
+    """Write through a temp file so a failed write never leaves half a ledger."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, indent=2) + "\n")
+    os.replace(tmp, path)
+
+
+def fail(message):
+    print(f"dq-session: {message}", file=sys.stderr)
+    return 1
+
+
+def live_names(run):
+    """Names of sessions that have a running process."""
+    code, out = run(["claude", "agents", "--json"])
+    if code != 0:
+        raise RuntimeError(f"`claude agents --json` failed: {out.strip()}")
+    return {entry.get("name") for entry in json.loads(out) if entry.get("pid")}
+
+
+def topic_names(topics_dir):
+    """Topic files, by name. Files that start with an underscore are templates."""
+    if not topics_dir.is_dir():
+        return []
+    return sorted(path.stem for path in topics_dir.glob("*.md") if not path.name.startswith("_"))
+
+
+def read_frontmatter(path):
+    """The `key: value` lines between the first two `---` lines of a topic file."""
+    lines = path.read_text().splitlines()
+    if not lines or lines[0].strip() != "---":
+        return {}
+    fields = {}
+    for line in lines[1:]:
+        if line.strip() == "---":
+            break
+        key, sep, value = line.partition(":")
+        if sep:
+            fields[key.strip()] = value.strip()
+    return fields
+
+
+def launch_plan(name, roster_path, topics_dir):
+    """Return (argv, cwd) for NAME, or (None, reason) when it cannot be started."""
+    role = read_json(roster_path).get(name)
+    if role is not None:
+        missing = [key for key in ROSTER_KEYS if not role.get(key)]
+        if missing:
+            return None, f"roster entry {name} lacks: {', '.join(missing)}"
+        return ["claude", "--bg", "-n", name, "--agent", role["agent"], "--model", role["model"],
+                "--effort", role["effort"], "--autocompact", role["autocompact"],
+                role["prompt"]], role["cwd"]
+
+    if name not in topic_names(topics_dir):
+        return None, f"{name} is not in the roster ({roster_path}) and has no topic file in {topics_dir}"
+    path = topics_dir / f"{name}.md"
+    topic = read_frontmatter(path)
+    missing = [key for key in TOPIC_KEYS if not topic.get(key)]
+    if missing:
+        return None, f"topic file {path} lacks: {', '.join(missing)}"
+    return ["claude", "--bg", "-n", name, "--model", topic["model"], "--effort", topic["effort"],
+            "--autocompact", topic["autocompact"],
+            TOPIC_PROMPT.format(name=name, path=path)], topic["cwd"]
+
+
+def start(name, run, roster_path, ledger_path, topics_dir):
+    argv, cwd = launch_plan(name, roster_path, topics_dir)
+    if argv is None:
+        return fail(cwd)
+    if name in live_names(run):
+        return fail(f"{name} is already live; close it first")
+
+    code, out = run(argv, cwd=cwd)
+    found = LAUNCH_ID.search(out)
+    if code != 0 or not found:
+        return fail(f"launch of {name} gave no session id (exit {code}): {out.strip()}")
+
+    ledger = read_json(ledger_path)
+    ledger[name] = {"id": found.group(1), "started_at": dt.datetime.now().isoformat(timespec="seconds")}
+    write_json(ledger_path, ledger)
+    print(f"started {name} as {found.group(1)}")
+    return 0
+
+
+def stop(name, run, ledger_path):
+    ledger = read_json(ledger_path)
+    entry = ledger.get(name)
+    if entry is None:
+        return fail(f"{name} was not started by DQ; leaving it alone")
+
+    code, out = run(["claude", "stop", entry["id"]])
+    if code != 0:
+        return fail(f"`claude stop {entry['id']}` failed (exit {code}): {out.strip()}")
+    del ledger[name]
+    write_json(ledger_path, ledger)
+
+    # rm only clears the stopped session from `claude agents`; the conversation is kept.
+    code, out = run(["claude", "rm", entry["id"]])
+    if code != 0:
+        return fail(f"{name} stopped, but `claude rm {entry['id']}` failed: {out.strip()}")
+    print(f"stopped {name} ({entry['id']})")
+    return 0
+
+
+def list_started(run, ledger_path):
+    live = live_names(run)
+    for name, entry in read_json(ledger_path).items():
+        print(f"{name}\t{entry['id']}\t{'live' if name in live else 'not running'}")
+    return 0
+
+
+def list_topics(run, topics_dir):
+    live = live_names(run)
+    for name in topic_names(topics_dir):
+        print(f"{name}\t{'live' if name in live else 'parked'}")
+    return 0
+
+
+def main(argv, run=run_claude, roster_path=ROSTER_PATH, ledger_path=LEDGER_PATH, topics_dir=TOPICS_DIR):
+    if len(argv) == 2 and argv[0] == "start":
+        return start(argv[1], run, roster_path, ledger_path, topics_dir)
+    if argv == ["topics"]:
+        return list_topics(run, topics_dir)
+    if len(argv) == 2 and argv[0] == "stop":
+        return stop(argv[1], run, ledger_path)
+    if argv == ["list"]:
+        return list_started(run, ledger_path)
+    print(__doc__, file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
