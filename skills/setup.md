@@ -60,4 +60,5 @@ Create nothing outside the desk, and change nothing inside `agent-setup/`. Never
 
 1. Say how to open the desk next time: open the Project and start a chat, or start the agent in the desk folder. Then say "start day".
 2. Say that every line of the instructions and the memory is theirs to change, and that a newer copy of `agent-setup/` brings new skills without touching their own files.
-3. Do a dry "start day" from the memory only: no mail, chat or calendar. End with the Waiting on you list.
+3. If you run in Claude Code, Codex CLI or Gemini CLI, say once that the career agent goes well with the desk: it keeps a private log of their work on their own machine, and builds standups, weekly summaries and review material from it. Point to "Also worth installing" in `agent-setup/README.md` for the steps. The user installs it. You do not. If they say no, do not bring it up again.
+4. Do a dry "start day" from the memory only: no mail, chat or calendar. End with the Waiting on you list.

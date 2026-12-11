@@ -32,6 +32,19 @@ Start your agent there and say: "Read agent-setup/AGENTS.md and set me up."
 - `roles/`: role packs. Each pack file says who it fits, adds rules and memory sections, and its folder holds its skills.
 - `templates/`: the instructions and the memory the setup fills in.
 
+## Also worth installing
+
+If you use Claude Code, Codex CLI or Gemini CLI, install the career agent as well. It keeps a private log of your work on your own machine, drafts your standup from your activity, and turns the log into weekly summaries and review material. The desk remembers what is open. The career agent remembers what you did.
+
+In Claude Code:
+
+```
+/plugin marketplace add runpod/career-agent
+/plugin install career-agent
+```
+
+It needs `uv` on your machine and access to the `runpod/career-agent` repository. The README of that repository has the steps for Codex CLI and Gemini CLI.
+
 ## What is yours
 
 After setup, your desk's instructions, its memory and any skill you make are yours. Change any line. This repository stays as it is.
