@@ -48,6 +48,8 @@ Next: what happens before the next update.
 ```
 
 - For a weekly update, work from a `partner-pipeline` sweep. If none was run in this chat, read the memory page and the connected sources inside Scope yourself, and say that you did.
+- If the memory page has a Scorecard line, a weekly update opens with the scorecard of the `partner-revenue` skill, above the Headline. Copy it as that skill wrote it. If none was made this week, leave [CONFIRM: scorecard] and say so.
+- Money keeps the rules of `partner-revenue`: the buckets are never added together, and a deal that is not signed is never named by account.
 - The memory page shows only the current Stage. When you find no change, write "no change recorded".
 - A number goes in only with its source and date. A figure that a partner stated is written as the partner's figure. Without a source, leave a marked gap.
 - Who gets the update and where it goes come from the Weekly update line on the memory page. If the line is empty, leave [CONFIRM: recipients].
