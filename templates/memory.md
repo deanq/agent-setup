@@ -20,11 +20,26 @@ Words your team uses in its own way, and names that must be spelled one way. The
 
 - (add your own)
 
+## Decision rules
+
+Rules you have set for cases that keep coming up, such as where a kind of request goes or which template applies. One line each, marked Approved or Pending, with the date. The desk applies only the Approved ones. What a Pending rule would decide comes to you. How the desk itself works (your voice, time limits) is a convention and needs no mark.
+
+- (nothing yet. Example: "Approved, 2026-01-12: a vendor pitch gets a short no and is not logged.")
+
 ## Waiting on you
 
 One decision or action per line. Each line starts with the date it was added and stays until you answer it or the work is done. The desk adds and removes lines, and so can you.
 
 1. (nothing yet)
+
+## This week
+
+Your focus for the week and two to four goals in order of importance, each with how you will know it is done. The desk proposes them on the first working day of the week and sets planned against done on the last. Write "not used" under this heading to switch the weekly plan off.
+
+- Goals for the quarter: (what this quarter is for, in a line or two, or where the plan lives. The desk weighs its recommendations against it.)
+- Public holidays: (the dates you do not work, or the country whose holidays you keep)
+- Week of (date). Focus: (one line)
+  1. (goal). Done when: (the test)
 
 ## Topics
 
