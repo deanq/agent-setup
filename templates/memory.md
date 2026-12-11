@@ -1,5 +1,7 @@
 This is the working memory of your desk. The desk reads it at the start of each conversation and updates it when a piece of work ends. Edit it by hand whenever you like: what is written here wins over anything the desk recalls from an earlier chat.
 
+The memory holds what is current, and the desk keeps it short because it reads all of it every time. Closed items and old entries move to the log: a file named `log.md` beside this one, or a page named "Desk log". Nothing is deleted. The desk searches the log when you ask about something past.
+
 Dates are written year-month-day. Lines in round brackets are prompts for you: replace them or delete them.
 
 ## Scope
