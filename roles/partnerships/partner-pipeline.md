@@ -1,8 +1,3 @@
----
-name: partner-pipeline
-description: Partner pipeline sweep. Use for partner status, follow-ups, stale threads, "what is stuck", "who do I owe a reply", "start day" or a weekly review. Finds who waits on whom and the next step.
----
-
 # Partner pipeline
 
 Find out, for every partner in scope, who is waiting on whom, since when, and what the next step is.
@@ -13,7 +8,7 @@ You read and you report. You do not send, post, schedule or change anything outs
 
 ## Memory
 
-The record is the Notion page titled "Partnerships desk" (the memory page). Read it first: the Partners table, Waiting on you, Drafts outstanding, Decisions and conventions, Scope and Vocabulary.
+The record is the memory (called the memory page below). Read it first: the Partners table, Waiting on you, Drafts outstanding, Decisions and conventions, Scope and Vocabulary.
 
 If you cannot reach the page, say so in one line and ask the user to paste the Partners table or to name the partners. At the end, give them the lines to add to the page by hand.
 

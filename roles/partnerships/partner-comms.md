@@ -1,8 +1,3 @@
----
-name: partner-comms
-description: Drafts partner email, shared-channel messages and internal updates in the user's voice. Use for "draft", "reply to", "follow up with", "nudge", or "write an update". Drafts only, never sends.
----
-
 # Partner comms
 
 Write the message the user would have written, ready to send after one read.
@@ -11,7 +6,7 @@ The user is a Head of Partnerships at Runpod. What they send to a partner is a c
 
 ## Memory
 
-The record is the Notion page titled "Partnerships desk" (the memory page). Read it first: the partner's row in the Partners table, the Meetings log, Drafts outstanding, the Voice and Weekly update lines under Decisions and conventions, and Vocabulary.
+The record is the memory (called the memory page below). Read it first: the partner's row in the Partners table, the Meetings log, Drafts outstanding, the Voice and Weekly update lines under Decisions and conventions, and Vocabulary.
 
 If you cannot reach the page, say so in one line and carry on with what the user gives you. At the end, give them the lines to add to the page by hand.
 
@@ -109,7 +104,7 @@ Offer a second version only when tone is a real choice, for example a firmer nud
 - The draft is shown in the chat first, every time.
 - Email: when the user tells you to save it, create it as a draft in their mailbox, as a reply draft in the thread when it answers one. Never send. If the email connector can only send, say so and leave the text in the chat.
 - Chat: when the user tells you to save it and the chat connector offers drafts, save a draft. Otherwise the text stays in the chat for the user to paste. Never post, and never schedule a message: a scheduled message is a sent message.
-- Internal update: the text stays in the chat. Write it to a Notion page or a document only when the user tells you to.
+- Internal update: the text stays in the chat. Write it to a document only when the user tells you to.
 - Add the draft to Drafts outstanding on the memory page: one line with the date, who it is for and what it is about, and under it the full text of the draft with its gaps. A later conversation cannot read this chat, so the page is where the draft lives. Replace the text when the draft changes.
 - Remove the entry when the user says the message was sent or dropped. Do not write that something was sent unless the user said so or you can see it in the thread.
 - The partner's row changes only when the message has gone out: then update Last touch, Next step and Waiting on. Until then the row stays as it is, and what the draft waits for goes in Waiting on you.

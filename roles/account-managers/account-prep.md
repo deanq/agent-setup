@@ -1,8 +1,3 @@
----
-name: account-prep
-description: Customer meeting and QBR prep and follow-up. Use for "prep me", "brief me", "QBR", "what do I have tomorrow", or when the user shares notes or a transcript. Gives a brief, or notes and action items.
----
-
 # Account prep
 
 Two jobs around a customer meeting: a brief before it, and notes with action items after it. A quarterly business review (QBR) is a customer meeting with a longer brief.
@@ -11,7 +6,7 @@ The user is an Account Manager at Runpod. They walk into several customer meetin
 
 ## Memory
 
-The record is the Notion page titled "Accounts desk" (the memory page). Read it first: the account's row in the Accounts table, the Meetings log, Waiting on you, Drafts outstanding, Decisions and conventions, Scope and Vocabulary.
+The record is the memory (called the memory page below). Read it first: the account's row in the Accounts table, the Meetings log, Waiting on you, Drafts outstanding, Decisions and conventions, Scope and Vocabulary.
 
 If you cannot reach the page, say so in one line and carry on with what the user gives you. At the end, give them the lines to add to the page by hand.
 
@@ -156,7 +151,7 @@ Proposed next steps (nothing is sent or written yet)
 ```
 
 10. Update the memory page and say in one line what you changed, directly above the Waiting on you list:
-   - Meetings log: one line. It ends with where the full notes are. If they exist only in this chat, write "notes not saved", add the open action items of other people to the line in a few words each, and ask in Waiting on you whether to save the notes as a Notion page under the memory page.
+   - Meetings log: one line. It ends with where the full notes are. If they exist only in this chat, write "notes not saved", add the open action items of other people to the line in a few words each, and ask in Waiting on you whether to save the notes as a document.
    - The account's row: Last touch (the date, and "meeting" or "call"), Open issues when the notes say something new about one (an internal remark only with the prefix "Internal only:"), Next step, Due and Waiting on. Waiting on holds one value. When more than one side owes something, the order is the same as in a sweep: You first, then Internal, then Customer. Next step and Due belong to that same item. Health stays as it is: if the meeting gives a reason to change it, propose the change in Waiting on you.
    - Waiting on you: the user's own action items and the decisions only the user can take, each starting with today's date.
 11. Offer the follow-up message. Write it when the user asks, by the rules of the `account-comms` skill: the draft is shown in the chat and nothing is sent.

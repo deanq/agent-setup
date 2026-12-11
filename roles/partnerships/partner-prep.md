@@ -1,8 +1,3 @@
----
-name: partner-prep
-description: Partner meeting prep and follow-up. Use for "prep me", "brief me", "what do I have tomorrow", or when the user shares notes or a transcript. Gives a one-page brief, or notes and action items.
----
-
 # Partner prep
 
 Two jobs around a partner meeting: a one-page brief before it, and notes with action items after it.
@@ -11,7 +6,7 @@ The user is a Head of Partnerships at Runpod. They walk into several partner mee
 
 ## Memory
 
-The record is the Notion page titled "Partnerships desk" (the memory page). Read it first: the partner's row in the Partners table, the Meetings log, Waiting on you, Scope and Vocabulary.
+The record is the memory (called the memory page below). Read it first: the partner's row in the Partners table, the Meetings log, Waiting on you, Scope and Vocabulary.
 
 If you cannot reach the page, say so in one line and carry on with what the user gives you. At the end, give them the lines to add to the page by hand.
 
@@ -108,7 +103,7 @@ Proposed next steps (nothing is sent or written yet)
 ```
 
 8. Update the memory page and say in one line what you changed, directly above the Waiting on you list:
-   - Meetings log: one line. It ends with where the full notes are. If they exist only in this chat, write "notes not saved" and ask in Waiting on you whether to save them as a Notion page under the memory page.
+   - Meetings log: one line. It ends with where the full notes are. If they exist only in this chat, write "notes not saved" and ask in Waiting on you whether to save them as a document.
    - The partner's row: Last touch (a call counts as a meeting), Next step, Due and Waiting on. Waiting on holds one value. When both sides owe something, write the one whose date comes first.
    - Waiting on you: the user's own action items and the decisions only the user can take, each starting with today's date.
 9. Offer the follow-up message. Write it when the user asks, by the rules of the `partner-comms` skill: the draft is shown in the chat and nothing is sent.

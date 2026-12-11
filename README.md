@@ -1,0 +1,45 @@
+# Agent setup
+
+A short guide your AI agent reads to set up a desk for you: one place you bring your work, with a memory it keeps between conversations. It asks a few questions about your job, offers a role pack if one fits, shows you a plan, and creates nothing until you say yes.
+
+## Start
+
+**Claude app, Chat tab, or Claude on the web**
+
+1. Create a Project for your desk.
+2. Add the files of this repository to the Project's files.
+3. Start a chat in the Project and say: "Read setup.md and set me up."
+
+**Claude app, Cowork tab**
+
+1. Download this repository as a zip and unzip it into a folder named `desk`, so it sits at `desk/agent-setup`.
+2. Select the `desk` folder and say: "Read agent-setup/AGENTS.md and set me up."
+
+**Claude Code or another agent**
+
+```
+git clone https://github.com/runpod/agent-setup ~/desk/agent-setup
+cd ~/desk
+```
+
+Start your agent there and say: "Read agent-setup/AGENTS.md and set me up."
+
+## What is in it
+
+- `skills/setup.md`: the setup itself.
+- `skills/desk.md`: how the desk works every day: start day, end day, and the list of what is waiting on you.
+- `skills/make-role.md`: turns a task you keep doing by hand into a skill of your own.
+- `roles/`: role packs. Each pack file says who it fits, adds rules and memory sections, and its folder holds its skills.
+- `templates/`: the instructions and the memory the setup fills in.
+
+## What is yours
+
+After setup, your desk's instructions, its memory and any skill you make are yours. Change any line. This repository stays as it is.
+
+## Updating
+
+Pull the repository again (`git pull` in `agent-setup/`), or download it and replace the `agent-setup` folder, or replace the files in your Project. Your own files are not touched. A rule that changed here is not copied into your instructions: compare them yourself if you want it.
+
+## Removing
+
+Delete the desk folder, or the Project.
