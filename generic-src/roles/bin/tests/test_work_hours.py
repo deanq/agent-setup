@@ -117,5 +117,50 @@ class HolidayTests(WorkHoursCase):
         self.assertIn("holidays", err)
 
 
+class CronLineTests(WorkHoursCase):
+    SCHEDULE = {"days": WEEKDAYS, "start": "06:00", "end": "17:00"}
+
+    def test_cron_line_for_a_valid_minute_list(self):
+        code, out, _ = self.run_at(
+            FRIDAY_MID_MORNING, self.SCHEDULE, "--cron", "4,19,34,49"
+        )
+        self.assertEqual((code, out), (EXIT_IN_WINDOW, "4,19,34,49 6-16 * * 1-5"))
+
+    def test_cron_line_rejects_a_minute_above_59(self):
+        code, out, err = self.run_at(FRIDAY_MID_MORNING, self.SCHEDULE, "--cron", "99")
+        self.assertEqual((code, out), (EXIT_BAD_CONFIG, ""))
+        self.assertIn("minute", err)
+
+    def test_cron_line_rejects_a_minute_list_that_is_not_numbers(self):
+        code, out, err = self.run_at(
+            FRIDAY_MID_MORNING, self.SCHEDULE, "--cron", "bogus"
+        )
+        self.assertEqual((code, out), (EXIT_BAD_CONFIG, ""))
+        self.assertIn("minute", err)
+
+
+class DaysTests(WorkHoursCase):
+    def schedule_on(self, days):
+        return {"days": days, "start": "06:00", "end": "17:00"}
+
+    def test_a_day_number_of_zero_fails_loudly(self):
+        code, out, err = self.run_at(FRIDAY_MID_MORNING, self.schedule_on([0]))
+        self.assertEqual((code, out), (EXIT_BAD_CONFIG, ""))
+        self.assertIn("days", err)
+
+    def test_a_day_number_above_seven_fails_loudly(self):
+        code, out, err = self.run_at(
+            FRIDAY_MID_MORNING, self.schedule_on([1, 8]), "--cron", "5"
+        )
+        self.assertEqual((code, out), (EXIT_BAD_CONFIG, ""))
+        self.assertIn("days", err)
+
+    def test_sunday_as_seven_is_day_zero_in_the_cron_line(self):
+        code, out, _ = self.run_at(
+            FRIDAY_MID_MORNING, self.schedule_on([7]), "--cron", "5"
+        )
+        self.assertEqual((code, out), (EXIT_IN_WINDOW, "5 6-16 * * 0"))
+
+
 if __name__ == "__main__":
     unittest.main()

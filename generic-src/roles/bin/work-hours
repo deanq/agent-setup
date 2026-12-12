@@ -27,9 +27,12 @@ matched to the scheduled tick it belongs to, so a 16:47 cron that runs at
 
 Edge cases: a malformed schedule.json fails loudly (exit 2) rather than
 defaulting to "in", so a broken config cannot make monitors run all night.
-That includes a holiday that is not an ISO date and a "holidays" value
-that is not a list. A missing "holidays" key means no holidays. --cron takes no account of holidays: the cron still
-fires on a holiday and the tick answers "out".
+That includes a holiday that is not an ISO date, a "holidays" value
+that is not a list, and a "days" number outside 1 (Mon) to 7 (Sun).
+A missing "holidays" key means no holidays. A minute list that is not
+numbers from 0 to 59 also exits 2, for a tick and for --cron. --cron
+takes no account of holidays: the cron still fires on a holiday and the
+tick answers "out".
 """
 import datetime as dt
 import json
@@ -37,6 +40,7 @@ import os
 import sys
 
 SCHEDULE = os.path.expanduser("~/.claude/roles/schedule.json")
+ISO_WEEKDAYS = range(1, 8)  # 1=Mon .. 7=Sun
 
 
 def parse_holidays(raw):
@@ -45,13 +49,21 @@ def parse_holidays(raw):
     return {dt.date.fromisoformat(d) for d in raw}
 
 
+def parse_days(raw):
+    days = [int(d) for d in raw]
+    bad = [d for d in days if d not in ISO_WEEKDAYS]
+    if bad:
+        raise ValueError(f'"days" must hold numbers from 1 (Mon) to 7 (Sun), got {bad}')
+    return days
+
+
 def load():
     try:
         with open(SCHEDULE) as f:
             s = json.load(f)
         start = dt.time.fromisoformat(s["start"])
         end = dt.time.fromisoformat(s["end"])
-        days = [int(d) for d in s["days"]]  # 1=Mon .. 7=Sun
+        days = parse_days(s["days"])
         holidays = parse_holidays(s.get("holidays", []))
     except (OSError, KeyError, ValueError, TypeError) as e:
         print(f"work-hours: bad {SCHEDULE}: {e}", file=sys.stderr)
@@ -129,7 +141,8 @@ def phase(now, start, end, days, holidays, minutes):
 def main():
     start, end, days, holidays = load()
     if len(sys.argv) == 3 and sys.argv[1] == "--cron":
-        print(cron(sys.argv[2], start, end, days))
+        minutes = parse_minutes(sys.argv[2])
+        print(cron(",".join(str(m) for m in minutes), start, end, days))
         return 0
     if len(sys.argv) > 2:
         print("usage: work-hours [MINUTES] | --cron MINUTES", file=sys.stderr)
