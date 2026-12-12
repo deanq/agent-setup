@@ -4,6 +4,7 @@
 Why: every role that polls (PR, OBS, Reviews, REL) must run only on
 weekdays 06:00-17:00 local time, and must know when the day starts and ends.
 The window lives in ~/.claude/roles/schedule.json so it is changed in one place.
+Dates listed under "holidays" there (ISO form, 2026-12-25) are out all day.
 
 Usage:  work-hours M          -> phase of this tick for a cron firing at
                                 minute(s) M of each hour, e.g. "4,19,34,49"
@@ -18,7 +19,7 @@ Exit code: 0 inside the window (first|in|last), 1 outside (out).
   last   = no later tick of this cron fits before the end: send the
            end-of-day summary
   in     = a normal tick
-  out    = outside the window: do nothing and exit
+  out    = outside the window, or a holiday: do nothing and exit
 A cron with one tick per day gets "first" (catch-up wins over summary).
 A tick that fires late (the scheduler adds an offset) is
 matched to the scheduled tick it belongs to, so a 16:47 cron that runs at
@@ -26,6 +27,9 @@ matched to the scheduled tick it belongs to, so a 16:47 cron that runs at
 
 Edge cases: a malformed schedule.json fails loudly (exit 2) rather than
 defaulting to "in", so a broken config cannot make monitors run all night.
+That includes a holiday that is not an ISO date and a "holidays" value
+that is not a list. A missing "holidays" key means no holidays. --cron takes no account of holidays: the cron still
+fires on a holiday and the tick answers "out".
 """
 import datetime as dt
 import json
@@ -35,6 +39,12 @@ import sys
 SCHEDULE = os.path.expanduser("~/.claude/roles/schedule.json")
 
 
+def parse_holidays(raw):
+    if not isinstance(raw, list):
+        raise ValueError(f'"holidays" must be a list, got {type(raw).__name__}')
+    return {dt.date.fromisoformat(d) for d in raw}
+
+
 def load():
     try:
         with open(SCHEDULE) as f:
@@ -42,13 +52,14 @@ def load():
         start = dt.time.fromisoformat(s["start"])
         end = dt.time.fromisoformat(s["end"])
         days = [int(d) for d in s["days"]]  # 1=Mon .. 7=Sun
+        holidays = parse_holidays(s.get("holidays", []))
     except (OSError, KeyError, ValueError, TypeError) as e:
         print(f"work-hours: bad {SCHEDULE}: {e}", file=sys.stderr)
         sys.exit(2)
     if start >= end or not days:
         print(f"work-hours: bad {SCHEDULE}: empty window", file=sys.stderr)
         sys.exit(2)
-    return start, end, days
+    return start, end, days, holidays
 
 
 def cron(minutes, start, end, days):
@@ -95,8 +106,8 @@ def period(minutes):
     return dt.timedelta(minutes=min(gaps))
 
 
-def phase(now, start, end, days, minutes):
-    if now.isoweekday() not in days:
+def phase(now, start, end, days, holidays, minutes):
+    if now.isoweekday() not in days or now.date() in holidays:
         return "out"
     t = now.replace(second=0, microsecond=0)
     ticks = [dt.datetime.combine(t.date(), x) for x in ticks_today(minutes, start, end)]
@@ -116,7 +127,7 @@ def phase(now, start, end, days, minutes):
 
 
 def main():
-    start, end, days = load()
+    start, end, days, holidays = load()
     if len(sys.argv) == 3 and sys.argv[1] == "--cron":
         print(cron(sys.argv[2], start, end, days))
         return 0
@@ -124,7 +135,7 @@ def main():
         print("usage: work-hours [MINUTES] | --cron MINUTES", file=sys.stderr)
         return 2
     minutes = parse_minutes(sys.argv[1] if len(sys.argv) == 2 else None)
-    p = phase(dt.datetime.now(), start, end, days, minutes)
+    p = phase(dt.datetime.now(), start, end, days, holidays, minutes)
     print(p)
     return 1 if p == "out" else 0
 

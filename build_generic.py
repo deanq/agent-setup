@@ -31,8 +31,10 @@ SOURCE = HERE / "generic-src"
 TEMPLATE = HERE / "template-generic.md"
 DEFAULT_OUTPUT = pathlib.Path.home() / "Downloads/orchestrator-handoff-generic.md"
 
+WORK_HOURS_TESTS = "roles/bin/tests/test_work_hours.py"
+
 GENERIC_GROUPS = {
-    "core": build.GROUPS["core"],
+    "core": build.GROUPS["core"] + [WORK_HOURS_TESTS],
     "pr": build.GROUPS["pr"],
     "reviews": build.GROUPS["reviews"],
     "obs": ["agents/role-obs.md", "agents/obs-query.md", "skills/role-obs/SKILL.md"],

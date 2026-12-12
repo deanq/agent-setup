@@ -2,5 +2,6 @@
   "days": [1, 2, 3, 4, 5],
   "start": "06:00",
   "end": "17:00",
-  "timezone": "local machine time"
+  "timezone": "local machine time",
+  "holidays": []
 }
