@@ -95,8 +95,8 @@ Placeholders that each group needs in `values.json`:
 | `OWNER` | The user's first name, as the sessions should call them |
 | `OWNER_GH` | Their GitHub login. Also used as the default branch prefix `<login>/<ticket>-...` |
 | `OWNER_CHAT_ID` | Their member ID in the team chat, for messages to themself and for finding their own posts. With no chat connector, use any marker such as `none` |
-| `WORKSPACE` | The directory DQ and most sessions start in, absolute. Usually the parent of their repositories |
-| `BUILD_WORKSPACE` | The directory the BUILD role starts in, absolute. It may be the same as `WORKSPACE` |
+| `WORKSPACE` | The directory DQ and most sessions start in, as an absolute path with no `~` (the value goes as written into JSON and frontmatter, where a tilde is not expanded). Usually the parent of their repositories |
+| `BUILD_WORKSPACE` | The directory the BUILD role starts in, absolute in the same way. It may be the same as `WORKSPACE` |
 
 ### 6. Settings on the source machine
 
@@ -115,7 +115,7 @@ Do the steps in order. Stop and ask when a step does not go as written.
 1. **Check the prerequisites** in section 4 and tell your user the result.
 2. **Interview your user.** Ask for:
    - the placeholder values in the two tables at the end of section 5, `OWNER_CHAT_ID` included (with no chat connector it is any marker such as `none`);
-   - their pronouns (the files say "he", "him", "his" and "himself" on 26 lines with `core`, `pr` and `reviews` staged and on 32 with every group);
+   - their pronouns (the files say "he", "him", "his" and "himself" on 21 lines with `core` alone staged, on 26 with `core`, `pr` and `reviews`, and on 32 with every group);
    - their work hours and days, and the holidays on which the roles stay quiet (dates, for step 5);
    - which standing jobs they want (use sections 5 and 12 as menus, and ask what recurring chores they would hand off). Advise DQ and two or three roles to begin with, and others after a week;
    - their code: the GitHub organizations and repositories they work in, how the checkouts are laid out on disk, and which repositories are public. A manager or a program manager answers for the team or the programs instead: the repositories and services owned, the GitHub handles of the people on the team, and the issue-tracker teams, projects and initiatives they answer for;
@@ -125,7 +125,7 @@ Do the steps in order. Stop and ask when a step does not go as written.
    - for a release role: how each repository cuts a release, where release threads, the release calendar and freeze dates live, and how to tell which version is running in production;
    - for an observability or on-call role: which services, monitors, dashboards and objectives are theirs, which tool holds the feature flags, and where on-call is scheduled;
    - for a meeting role: which meetings they run and where the notes live;
-   - whether an existing `~/.claude/agents`, `~/.claude/skills` or `~/.claude/roles` already holds files with the same names.
+   - whether an existing `~/.claude/agents`, `~/.claude/skills` or `~/.claude/roles` already holds files with the same names. If it does, say so now: this guide has no route to merge with or upgrade an existing setup, and step 7 will list the conflicts and copy nothing.
 3. **Extract the extractor** and read it before you run it. It is 120 lines and writes only where you point it.
    `sed -n '/^# --- extractor start ---$/,/^# --- extractor end ---$/p' <this-file> > <scratch>/extract.py`
 4. **Stage.** Write `values.json` with the placeholder values, then run
@@ -140,7 +140,7 @@ Do the steps in order. Stop and ask when a step does not go as written.
    - Pronouns: `grep -rnwE "he|him|his|himself" <staging>`.
    - Tool names in each agent file's `tools:` list (section 5).
 6. **Run the tests** on the staged copy: `python3 -B <scratch>/staging/roles/bin/tests/test_dq_session.py` (all 18 must pass) and `python3 -B <scratch>/staging/roles/bin/tests/test_work_hours.py` (all 14 must pass). They use a fake `claude`, a fixed clock and a temporary schedule file, and start nothing. Run them again after step 5 if you edited `dq-session`, `work-hours` or the roster.
-7. **Install.** `python3 -B <scratch>/extract.py install <scratch>/staging`. It copies into `~/.claude` and copies nothing at all if any target file already exists with different content. If it reports conflicts, show them to your user; do not overwrite. To try the copy without touching `~/.claude`, give a target directory as one more argument. Nothing runs from there: the files point at `~/.claude`, and the review scripts read `~/.claude/review-queue` unless `REVIEW_QUEUE_HOME` is set.
+7. **Install.** `python3 -B <scratch>/extract.py install <scratch>/staging`. It copies into `~/.claude` and copies nothing at all if any target file already exists with different content. If it reports conflicts, show them to your user; do not overwrite. There is no dry run and no partial copy: one conflict blocks every file, the new and the identical ones included. On a machine that already runs this setup, each file edited in step 5 conflicts with the installed original, so stop there. To try the copy without touching `~/.claude`, give a target directory as one more argument. Nothing runs from there: the files point at `~/.claude`, and the review scripts read `~/.claude/review-queue` unless `REVIEW_QUEUE_HOME` is set.
 8. **Create the state.** Only for the groups you installed:
    - core: `mkdir -p ~/.claude/roles/dq ~/.claude/roles/topics/done`, then `~/.claude/roles/dq/state.md` with the skeleton below.
    - pr: `mkdir -p ~/.claude/roles/pr`, with `scope.md` written from the interview and empty `notes.md`, `notes-archive.md`, `extra.txt` and `sweep.md`. The `role-pr` skill's "State" section lists what `scope.md` holds.
@@ -239,7 +239,7 @@ Say these to your user before they rely on the setup.
 - The role skills are longer than they need to be and repeat rules that the agent files also carry.
 - The autocompact caps (150k for DQ, 100k to 200k for roles and topics) are first guesses. In its first half hour DQ compacted twice, at about 120k tokens each time, while it did a large file-reading job itself. The lesson recorded from that: heavy work belongs in a topic session or a sub-agent, not in DQ.
 - `dq` does not check for a live DQ. Running it twice gives two sessions named DQ.
-- Only macOS has been tried. The full install ran on Claude Code 2.1.326; on 2.1.346 steps 1 to 8 were run, steps 7 and 8 into a throwaway directory, with no settings hook and no live sessions. One review command uses the macOS form `sed -i ''`.
+- Only macOS has been tried. The full install ran on Claude Code 2.1.326; on 2.1.346 steps 1 to 8 were run, steps 7 and 8 into a throwaway directory, with no settings hook and no live sessions. A run with `core` alone on a machine that already had the setup stopped at step 7 with 8 conflicts and copied nothing, as the installer is meant to; installing over an existing setup is not supported. One review command uses the macOS form `sed -i ''`.
 
 ### 12. Role menus for other jobs
 
