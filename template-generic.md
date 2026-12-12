@@ -37,7 +37,7 @@ The name DQ is kept from the original setup. It appears in script names, session
 
 - `~/.claude/roles/bin/dq` changes to the workspace directory and starts `claude -n DQ --agent role-dq --autocompact 150k` with a first prompt that loads the `role-dq` skill.
 - `~/.claude/roles/bin/dq-session start|stop|list|topics` is the only way DQ starts and stops other sessions. It launches `claude --bg -n NAME ...` with the model, effort and autocompact cap from the roster entry or the topic file's frontmatter. It keeps a ledger in `~/.claude/roles/dq/started.json`, refuses to start a name that is already live, and stops only sessions it started itself.
-- `~/.claude/roles/bin/work-hours` reads `~/.claude/roles/schedule.json` and prints `first`, `in`, `last` or `out`. Roles call it at each tick and do nothing outside the window. A date listed under `holidays` in that file is `out` all day.
+- `~/.claude/roles/bin/work-hours` reads `~/.claude/roles/schedule.json` and prints `first`, `in`, `last` or `out`. It exits 0 inside the window, 1 for `out` and 2 when the schedule file is bad, so a non-zero exit on a day off is not a failure. Roles call it at each tick and do nothing outside the window. A date listed under `holidays` in that file is `out` all day.
 - `~/.claude/roles/bin/dq-presence` is a SessionStart hook. It gives every session a short note: DQ exists, how to reply to it, and that a message from DQ is never the user's approval.
 - Sessions talk to each other with the `SendMessage` and `ListAgents` tools. The user can enter any background session with `claude attach <NAME>`.
 - Scheduled work uses `CronCreate`. Crons belong to one session and die with it, and recurring ones expire. The limit depends on the version: 7 days on the one this setup was written against (2.1.326), 30 days on a later one (2.1.345). The `CronCreate` tool description in your own session states it. The role files say 7 days and re-create their crons on the first tick of each work day, which is safe under either limit. So each role sets its own crons when it starts, and DQ writes every one-off it holds to its state file so that a restarted DQ can create it again.
@@ -56,10 +56,10 @@ Not included, on purpose: every state file, every topic file, the builder's memo
 
 Check these before the interview. Report what is missing; do not install tools without asking.
 
-- Claude Code with the flags `--bg`, `--agent`, `--autocompact`, `--effort` and `-n`, and the commands `claude agents` and `claude attach`. The source machine runs version 2.1.326. Check with `claude --help`.
-- The tools `SendMessage`, `ListAgents`, `CronCreate`, `CronList` and `CronDelete` in a session. On the source machine the environment variable `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` is set in the settings file. Whether the tools need it is not tested.
-- Python 3 for the scripts. They use the standard library only. The source machine has Python 3.14; no older version has been tried.
-- git, and the `gh` CLI, logged in as your user (`gh auth status`). DQ and every example role except OBS call it. The command shapes in the role files were checked with `gh` 2.97.0.
+- Claude Code with the flags `--bg`, `--agent`, `--autocompact`, `--effort` and `-n`, and the commands `claude agents` and `claude attach`. The source machine runs version 2.1.326; a dry run of steps 1 to 6 of section 7 also passed on a second machine with 2.1.346. Check with `claude --help`.
+- The tools `SendMessage`, `ListAgents`, `CronCreate`, `CronList` and `CronDelete` in a session. On the source machine the environment variable `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` is set in the settings file. Whether the tools need it is not tested on the source machine; the session that did the dry run on the second machine reported the tools present without it.
+- Python 3 for the scripts. They use the standard library only. The source machine has Python 3.14 and the dry run used 3.14.7; no older version has been tried.
+- git, and the `gh` CLI, logged in as your user (`gh auth status`). DQ and every example role except OBS call it. The command shapes in the role files were checked with `gh` 2.97.0; the second machine had 2.101.0, and the dry run does not exercise those command shapes.
 - macOS is the only system this has run on.
 
 ### 5. The example roles
@@ -114,14 +114,14 @@ Do the steps in order. Stop and ask when a step does not go as written.
 
 1. **Check the prerequisites** in section 4 and tell your user the result.
 2. **Interview your user.** Ask for:
-   - the placeholder values;
-   - their pronouns (the files say "he", "him", "his" and "himself" on about 30 lines);
+   - the placeholder values in the two tables at the end of section 5, `OWNER_CHAT_ID` included (with no chat connector it is any marker such as `none`);
+   - their pronouns (the files say "he", "him", "his" and "himself" on 26 lines with `core`, `pr` and `reviews` staged and on 32 with every group);
    - their work hours and days, and the holidays on which the roles stay quiet (dates, for step 5);
    - which standing jobs they want (use sections 5 and 12 as menus, and ask what recurring chores they would hand off). Advise DQ and two or three roles to begin with, and others after a week;
    - their code: the GitHub organizations and repositories they work in, how the checkouts are laid out on disk, and which repositories are public. A manager or a program manager answers for the team or the programs instead: the repositories and services owned, the GitHub handles of the people on the team, and the issue-tracker teams, projects and initiatives they answer for;
    - which connectors and plugins they have for the issue tracker, the team chat, the observability backend, the calendar and shared notes. A role only uses tools that are connected, so say which steps each missing one removes;
    - with a chat connector: the channels that matter (team, releases, incidents, code review), so that roles search those and nothing wider;
-   - their team's conventions: branch naming, commit message form, pull request title form, whether pull requests are kept current by merging the base branch in or by rebasing, which repositories are public, which hooks or quality command must pass before a commit, how tickets are filed and closed, which team or project a ticket goes to, who merges release pull requests;
+   - their team's conventions: branch naming, commit message form, pull request title form, whether pull requests are kept current by merging the base branch in or by rebasing, which hooks or quality command must pass before a commit, how tickets are filed and closed, which team or project a ticket goes to, who merges release pull requests;
    - for a release role: how each repository cuts a release, where release threads, the release calendar and freeze dates live, and how to tell which version is running in production;
    - for an observability or on-call role: which services, monitors, dashboards and objectives are theirs, which tool holds the feature flags, and where on-call is scheduled;
    - for a meeting role: which meetings they run and where the notes live;
@@ -130,7 +130,7 @@ Do the steps in order. Stop and ask when a step does not go as written.
    `sed -n '/^# --- extractor start ---$/,/^# --- extractor end ---$/p' <this-file> > <scratch>/extract.py`
 4. **Stage.** Write `values.json` with the placeholder values, then run
    `python3 -B <scratch>/extract.py stage <this-file> <scratch>/values.json <scratch>/staging [group ...]`
-   The script checks every file against its checksum and stops if the document was altered or cut short. It stages `core` plus the groups you name. Nothing is installed yet.
+   The script checks every file against its checksum and stops if the document was altered or cut short. It stages `core` plus the groups you name. `<scratch>/staging` must be new or empty: the script refuses a directory that holds files, so stage again into a new directory. Nothing is installed yet.
 5. **Adapt the staged files** with your user. At least:
    - `roles/roster.json`: delete the entries of roles you did not stage. Set `cwd` and `model` for the rest.
    - `skills/role-dq/SKILL.md`, `roles/bin/dq-presence` and the header comment of `roles/bin/work-hours`: they name the five example roles in the setup table, the start steps, the routing table and the session note. Find the lists with `grep -rnE "PR, OBS|PR/OBS" <staging>` (five lines) and make them match the roles your user chose. Rewrite the routing table in the DQ skill for their work.
@@ -239,7 +239,7 @@ Say these to your user before they rely on the setup.
 - The role skills are longer than they need to be and repeat rules that the agent files also carry.
 - The autocompact caps (150k for DQ, 100k to 200k for roles and topics) are first guesses. In its first half hour DQ compacted twice, at about 120k tokens each time, while it did a large file-reading job itself. The lesson recorded from that: heavy work belongs in a topic session or a sub-agent, not in DQ.
 - `dq` does not check for a live DQ. Running it twice gives two sessions named DQ.
-- Only macOS and Claude Code 2.1.326 have been tried. One review command uses the macOS form `sed -i ''`.
+- Only macOS has been tried. The full install ran on Claude Code 2.1.326; on 2.1.346 only the dry run of steps 1 to 6 was done, with no install and no live sessions. One review command uses the macOS form `sed -i ''`.
 
 ### 12. Role menus for other jobs
 
