@@ -25,7 +25,7 @@ A connector set to always ask may make a run wait for the user, or finish withou
 
 Write the task's prompt with the user. Start from this and change only the names:
 
-> Read my desk memory (the desk folder, or the page named "Desk memory"). Change nothing and send nothing. List, one line each and the soonest first: each item with a due date inside the Warn ahead days or past due, each ask whose date has passed with no answer, and each other item past its date. If nothing is due, say "Nothing due." End with my Waiting on you list as it stands.
+> Read my desk memory (the desk folder, or the page named "Desk memory"). Change nothing and send nothing. List, one line each and the soonest first: each item with a due date inside the warn-ahead days my memory names (7 if it names none) or past due, each ask whose date has passed with no answer, and each other item past its date. If nothing is due, say "Nothing due." End with my Waiting on you list as it stands.
 
 The check starts as it is: it only reads, so it is already in shadow. Add a line to Desk changes with the task's name, its cadence and where the memory is. The user creates, pauses and deletes the task. You do not.
 
@@ -91,7 +91,7 @@ Live means that the duty may make its own scoped writes to the record. It never 
 
 The times are the user's. Until they say otherwise: goals by 9:00, the summary by 10:30.
 
-## Limits that do not depend on good behaviour
+## Limits that do not depend on good behavior
 
 A rule in a seat's instructions can be forgotten in a long session. Where the agent allows it, set the limit in the agent's own permission settings as well.
 
@@ -113,7 +113,7 @@ A rule in a seat's instructions can be forgotten in a long session. Where the ag
 Whatever installs the team's files follows these rules:
 
 - A dry run comes first. It lists every file it would create and every setting it would change, and it changes nothing.
-- It never overwrites a file that differs. It backs up what it replaces, and it adds settings keys without touching the user's own.
+- Before it replaces a file that differs, it backs that file up. It adds settings keys without touching the user's own.
 - It can be undone, and the plan says how.
 
 The full repository holds a worked example of an entry point for Claude Code: an orchestrator session with its start and stop scripts, a roster, work-hours checks and five example roles. A copy shared as a zip usually leaves it out. If `agent-setup/build_generic.py` is missing, say so in one line and design from this file alone. If it is there, `python3 -B agent-setup/build_generic.py <output.md>` writes it as one document with a checksum per file and an extractor. The user gives that document to their Claude Code session, which reads its first part and proposes the install. It was written for an engineer's day, so take its mechanics and write the seats for the user's own job.

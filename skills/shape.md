@@ -68,7 +68,7 @@ What "start day" and "end day" include is also set there, and it changes the sam
 
 ## Add a pack later
 
-The setup runs once, and a job grows. To add a pack to a desk that exists, read `skills/setup.md` and follow only its Role packs, Plan and Install parts, for that pack alone: the pack's questions, its Routing and Rules added to the instructions, its Memory sections added to the memory. Show the plan and wait for one yes. Nothing that exists is written over.
+The setup runs once, and a job grows. To add a pack to a desk that exists, read `skills/setup.md` and follow only its Role packs, Plan and Install parts, for that pack alone: the pack's questions, its Routing and Rules added to the instructions, its Memory sections added to the memory. Skip the parts of Install that start the memory from the template and write the Last review date. Show the plan and wait for one yes. Nothing that exists is written over.
 
 ## Change the desk itself
 
@@ -127,5 +127,5 @@ Notes for the next review, one line each: the date and what happened. The desk a
 - Never change a file inside `agent-setup/`, and never change the setup's files in a Project without telling the user that a later update will put them back.
 - Never save a change the user has not seen in full. Never write over a file of the user's without showing what is there.
 - One change at a time. A review does not rewrite the desk.
-- A note for the next review says what happened. It never holds another person's data, and never a judgement on a colleague.
+- A note for the next review says what happened. It never holds another person's data, and never a judgment on a colleague.
 - End with the numbered Waiting on you list, as the `desk` skill says.

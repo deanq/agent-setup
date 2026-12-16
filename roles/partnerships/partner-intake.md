@@ -24,7 +24,7 @@ If you cannot reach the page, say so in one line and carry on with what the user
    - Route: it belongs to a colleague or a team that Scope names. The handover is a draft for the user to send.
    - Park: no fit now. A short, polite reply as a draft.
    - Not partner work: a sales lead, a support question or a vendor pitch. Say where it belongs.
-7. Decide who chooses. If an Approved decision rule covers the case, apply it and name the rule. If only a Pending rule covers it, or no rule does, the route is the user's call: it goes in Waiting on you, with your recommendation.
+7. Decide who chooses. If an Approved decision rule covers the case, apply it and name the rule. A Take still adds the row only after the user's yes. If only a Pending rule covers it, or no rule does, the route is the user's call: it goes in Waiting on you, with your recommendation.
 
 A proposed reply never answers a question about price, terms, credits or tiers. It leaves a marked gap such as [CONFIRM: referral terms].
 

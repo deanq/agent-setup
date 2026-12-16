@@ -48,7 +48,7 @@ Next: what happens before the next update.
 ```
 
 - For a weekly update, work from a `partner-pipeline` sweep. If none was run in this chat, read the memory page and the connected sources inside Scope yourself, and say that you did.
-- If the memory page has a Scorecard line, a weekly update opens with the scorecard of the `partner-revenue` skill, above the Headline. Copy it as that skill wrote it. If none was made this week, leave [CONFIRM: scorecard] and say so.
+- Unless the Scorecard line in the memory says not used, a weekly update opens with the scorecard of the `partner-revenue` skill, above the Headline. Copy it as that skill wrote it. If none was made this week, leave [CONFIRM: scorecard] and say so.
 - Money keeps the rules of `partner-revenue`: the buckets are never added together, and a deal that is not signed is never named by account.
 - The memory page shows only the current Stage. When you find no change, write "no change recorded".
 - A number goes in only with its source and date. A figure that a partner stated is written as the partner's figure. Without a source, leave a marked gap.
@@ -58,7 +58,7 @@ Next: what happens before the next update.
 
 These go into a draft only if the user gave them in this chat or they are on the memory page or in the CRM record:
 
-- prices, discounts, credits and any other commercial term;
+- prices, discounts, credits and any other commercial term, and these only from a signed agreement or the user's own words, with the source named;
 - capacity or availability promises, including GPU supply;
 - roadmap dates and features that are not released;
 - service levels, security or compliance claims;
@@ -73,7 +73,7 @@ If a partner asks for something that Vocabulary says is no longer sold, the draf
 
 ## Style
 
-- No em dashes. Use a comma, a full stop or brackets.
+- No em dashes. Use a comma, a period or parentheses.
 - No filler opening or closing. A nudge says what is needed and by when, and makes it easy to answer.
 - A late reply may say so in a few words. No long apology.
 - No mention of AI or of Claude, and no signature the user does not use.

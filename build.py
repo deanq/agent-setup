@@ -69,15 +69,31 @@ LITERALS = [
 ]
 
 
+OWNER_KEYS = ("literals", "attribution_names", "words", "leaks", "edits")
+
+
 def load_owner(path=OWNER_FILE):
-    """Read the owner's details; empty when the file is absent (build_generic needs none)."""
+    """Read the owner's details. Returns (owner or None, problem or None); never raises.
+
+    build_generic.py imports this module and needs no owner, so a missing or bad
+    file must not stop the import. build.main reports the problem instead.
+    """
     if not path.is_file():
-        return None
-    return json.loads(path.read_text(encoding="utf-8"))
+        return None, f"{path.name} is missing: copy owner.example.json to it and fill it in"
+    try:
+        owner = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as error:
+        return None, f"{path.name} is not valid JSON: {error}"
+    missing = [key for key in OWNER_KEYS if not isinstance(owner, dict) or key not in owner]
+    if missing:
+        return None, f"{path.name} lacks {', '.join(missing)}: see owner.example.json"
+    if not owner["leaks"]:
+        return None, f"{path.name} has no leaks: list at least the owner's name"
+    return owner, None
 
 
-OWNER = load_owner()
-if OWNER:
+OWNER, OWNER_PROBLEM = load_owner()
+if OWNER is not None:
     LITERALS += [tuple(pair) for pair in OWNER["literals"]]
     ATTRIBUTION = re.compile(
         r" ?\((?:rule from )?(?:" + "|".join(map(re.escape, OWNER["attribution_names"]))
@@ -209,7 +225,7 @@ def main(argv):
     output = pathlib.Path(argv[0]) if argv else DEFAULT_OUTPUT
     try:
         if OWNER is None:
-            raise BuildError(f"{OWNER_FILE.name} is missing: copy owner.example.json to it and fill it in")
+            raise BuildError(OWNER_PROBLEM)
         files = [render_file(rel, group) for group, rels in GROUPS.items() for rel in rels]
         extractor = (HERE / "extract.py").read_text(encoding="utf-8")
         doc = (HERE / "template.md").read_text(encoding="utf-8")

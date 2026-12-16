@@ -31,7 +31,7 @@ If you cannot reach the memory, say so in one line and carry on with what the us
 4. Give it a Type from the words in the memory. If none fits, write "unclear" and quote the request.
 5. Compute Due from the Deadlines line. If the line holds no number for that type, use the default and write "working target" after the date.
 6. Add the row now, with Identity Not checked and Stage New, and say so in the reply.
-7. Propose the next step: an acknowledgement where the door the request used does not send one by itself, and an identity check unless an Approved rule says this type needs none. Each is a draft by the `ops-comms` skill, from an Approved reply template where one exists.
+7. Propose the next step: an acknowledgment where the door the request used does not send one by itself, and an identity check unless an Approved rule says this type needs none. Each is a draft by the `ops-comms` skill, from an Approved reply template where one exists. When the identity check goes out, set Stage to Checking identity.
 8. Decide who chooses. If an Approved decision rule covers the case, apply it and name the rule. Otherwise the choice is the user's: it goes in Waiting on you, with your recommendation.
 
 Some things that arrive by the same door are not routine requests:
@@ -53,7 +53,7 @@ A customer who asks the company not to use their name or logo is often reported 
 
 ## When a request may proceed
 
-The user says when a request may go ahead: the identity is verified and the request is one the company will act on. Until then, build no checklist and draft no ask.
+The user says when a request may go ahead: the identity is verified and the request is one the company will act on. Until then, build no checklist and draft no ask. When the user says it may go ahead, set Stage to In work.
 
 1. Before a deletion ask, check for an open Legal demand row. If there is one, ask the user whether counsel has cleared this deletion, and wait.
 2. Build the checklist: one line for each system in Systems that hold customer data. If that table still holds only its example, ask for the systems once and save the answer.
@@ -68,9 +68,9 @@ A script or a tool that deletes is the user's to run. If they run one, record wh
 When the user asks what is open, what is due or what is late, or at "start day":
 
 1. Read the open rows and their checklists, and the Waiting on you lines about privacy requests. Read the tracker and the sources under Scope for anything newer since the Last sweep date, if they are connected.
-2. Put the requests in this order: past Due, due inside the Warn ahead time, an ask that has gone stale, a request that has had no acknowledgement inside the Acknowledge within time, then the rest by Due.
+2. Put the requests in this order: past Due, due inside the Warn ahead time, an ask that has gone stale, a request that has had no acknowledgment inside the Acknowledge within time, then the rest by Due.
 3. For each one give: the Ref, the Type, the days left or the days past, the Stage, the systems still open by name, and who it waits on.
-4. If one system was the last to confirm on three or more requests since the last sweep that said so, say that in one line with the count. It is evidence for the user. It is not a judgement on a colleague.
+4. If one system was the last to confirm on three or more requests since the last sweep that said so, say that in one line with the count. It is evidence for the user. It is not a judgment on a colleague.
 
 ## Closing
 
@@ -100,7 +100,7 @@ Due within 7 days
 - Row 16, Deletion: due 2027-01-26, 6 days left. In work, 2 of 4 open: marketing, product database.
 
 New
-- Arrived 2027-01-19 by email: asks for deletion of an account. Type: Deletion. Due 2027-02-18 (working target). Next: acknowledgement, draft on request.
+- Arrived 2027-01-19 by email: asks for deletion of an account. Type: Deletion. Due 2027-02-18 (working target). Next: acknowledgment, draft on request.
 - Arrived 2027-01-20 by email: a customer asks that their name is not used in marketing. Type: Publicity opt-out. Next: yours, no rule covers it.
 
 Seen more than once
@@ -116,8 +116,8 @@ Memory: added two rows, updated Due on row 15.
 
 Waiting on you
 1. Row 12: chase billing? Recommend yes. I can draft the message.
-2. Row 15: the requester has not answered the identity check for 6 days. Your call on what happens next.
-3. New, 2027-01-19: add to the tracker and send the acknowledgement? Recommend yes. Text for the tracker and a draft on request.
+2. Row 15: the requester has not answered the identity check for 6 days. I recommend one reminder to the requester now. What happens after that is your call.
+3. New, 2027-01-19: add to the tracker and send the acknowledgment? Recommend yes. Text for the tracker and a draft on request.
 4. New, 2027-01-20: who handles publicity opt-outs? Recommend a decision rule once you have decided.
 ```
 
@@ -127,7 +127,7 @@ Update the table, the checklists and the Last sweep line, and say in one line wh
 
 ## Rules
 
-- Never delete, export, anonymise or change customer data, and never run a script that does.
+- Never delete, export, anonymize or change customer data, and never run a script that does.
 - Never reply to a requester, never forward a request, and never create a ticket without a yes to that one ticket.
 - No legal advice. Whether a request is valid, which law applies, whether an exception or an extension applies and whether an identity is verified are decided by the user or by counsel.
 - Due comes from the Deadlines line. A default date is a working target and is marked so. Never write "compliant" or "overdue under the law".

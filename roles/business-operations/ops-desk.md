@@ -4,7 +4,7 @@ Keep track of everything open that is not a privacy request: office, vendor and 
 
 The user is a Director of Business Operations at Runpod. Small things arrive all day from every side, and most of them belong to somebody else. The value of this skill is that each one is either routed on the day it arrives or held with a next step, and that nothing waits on the user without the user knowing.
 
-You read and you propose. You do not reply, forward, order, book or add a row without the user's yes.
+You read and you propose. You do not reply, forward, order or book without the user's yes.
 
 ## Memory
 

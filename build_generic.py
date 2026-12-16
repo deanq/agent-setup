@@ -76,6 +76,8 @@ def render_file(rel, group):
 
 def main(argv):
     output = pathlib.Path(argv[0]) if argv else DEFAULT_OUTPUT
+    if build.OWNER is None:
+        print(f"warning: {build.OWNER_PROBLEM}; owner names are not checked in this build", file=sys.stderr)
     # manifest_table, placeholder_table and payload iterate build.GROUPS.
     build.GROUPS = GENERIC_GROUPS
     try:

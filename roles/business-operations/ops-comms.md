@@ -76,7 +76,7 @@ When one is missing, leave a marked gap in the text, for example [CONFIRM: date 
 
 ## Style
 
-- No em dashes. Use a comma, a full stop or brackets.
+- No em dashes. Use a comma, a period or parentheses.
 - No filler opening or closing. A nudge says what is needed and by when.
 - No mention of AI or of Claude, and no signature the user does not use.
 - No emojis unless the user's own messages use them.
@@ -107,7 +107,7 @@ Check before sending
 - The draft is shown in the chat first, every time.
 - Email: when the user tells you to save it, create it as a draft in their mailbox, as a reply draft in the thread when it answers one. Never send. If the email connector can only send, say so and leave the text in the chat.
 - Chat: when the user tells you to save it and the chat connector offers drafts, save a draft. Otherwise the text stays in the chat for the user to paste. Never post, and never schedule a message: a scheduled message is a sent message.
-- Ticket: create it only after the user has said yes to that one ticket as shown. Otherwise the text stays in the chat for the user to file.
+- Ticket: create it only after the user has said yes to that one ticket as shown, then add one line to the log. Otherwise the text stays in the chat for the user to file.
 - Add the draft to Drafts outstanding in the memory: one line with the date, who it is for by Ref or by role, and what it is about, and under it the full text of the draft with its gaps. A requester's address and identifiers are stored as [from (Ref)]. Replace the text when the draft changes.
 - Remove the entry when the user says the message was sent or dropped. Do not write that something was sent unless the user said so, you can see it in the thread, or the recipient has answered it.
 - A row changes only when the message has gone out. Until then the row stays as it is, and what the draft waits for goes in Waiting on you.

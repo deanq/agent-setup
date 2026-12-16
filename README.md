@@ -12,7 +12,7 @@ A short guide your AI agent reads to set up a desk for you: one place you bring 
 
 **Claude app, Cowork tab**
 
-1. Download this repository as a zip and unzip it into a folder named `desk`, so it sits at `desk/agent-setup`.
+1. Download this repository as a zip and unzip it into a folder named `desk`, so it sits at `desk/agent-setup`. If the unzipped folder is named `agent-setup-main`, rename it to `agent-setup`.
 2. Select the `desk` folder and say: "Read agent-setup/AGENTS.md and set me up."
 
 **Claude Code or another agent**

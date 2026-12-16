@@ -108,7 +108,7 @@ If a customer asks for something that Vocabulary says is no longer sold, the dra
 
 ## Style
 
-- No em dashes. Use a comma, a full stop or brackets.
+- No em dashes. Use a comma, a period or parentheses.
 - No filler opening or closing. A nudge says what is needed and by when, and makes it easy to answer.
 - A late reply may say so in a few words. No long apology.
 - No mention of AI or of Claude, and no signature the user does not use.

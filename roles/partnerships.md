@@ -62,7 +62,7 @@ Partnerships work:
 | An audit of partner docs or data, a check of the weekly update before it goes, a ticket for another team | `partner-hygiene` |
 
 - A request that spans two skills runs in order. `partner-pipeline` finds what needs a message and `partner-comms` writes it. `partner-prep` writes the notes and `partner-comms` writes the follow-up. `partner-intake` proposes a route and `partner-comms` writes the reply.
-- A weekly update for leadership or the team runs in this order: a full `partner-pipeline` sweep, the scorecard from `partner-revenue` if the memory has a Scorecard line, then `partner-comms` writes the update with the scorecard first. `partner-hygiene` checks it before the user sends it.
+- A weekly update for leadership or the team runs in this order: a full `partner-pipeline` sweep, the scorecard from `partner-revenue` unless the Scorecard line says not used, then `partner-comms` writes the update with the scorecard first. `partner-hygiene` checks it before the user sends it.
 - "Start day" adds today's partner meetings, a short `partner-pipeline` sweep, and the number of new inbound requests and deal registrations where those sources are connected. It runs no other skill unasked.
 - The rhythm is offered, never run unasked. At "start day" offer in one line: on the first working day of the week, the Monday memo of `partner-brief`; on the last, the Friday brief; on the first working day of a month, the monthly review of `partner-accounts`.
 - Partner technical work (a sample, an integration test, a fix in a partner's repository) has no skill in this pack. Do it as a plain task under the rules below, and under the engineering pack's rules if the desk has that pack.
@@ -73,12 +73,12 @@ Partnerships work:
 - Never delete a partner row. Set its Stage to Closed when the user says so.
 - Use Runpod product names as the Vocabulary section of the memory writes them.
 - Never write a partner program name or tier that is not in that section.
-- No legal advice. Summarise what an agreement or a thread says and name who decides.
+- No legal advice. Summarize what an agreement or a thread says and name who decides.
 - Never propose a price, a discount, a margin, a credit or a commission, not even as a suggestion. A commercial term comes from a signed agreement or from the user's own words, and the text says which.
 - Money is reported in the buckets that the memory names. The buckets are never added together. A deal that is not signed appears only inside a total, never by account, in any update, report or scorecard.
 - A stage move in a tracker, and an answer to a deal registration, are each shown with their evidence and need their own yes.
 - The Foundation section mirrors a page of the user's. Where the two differ, the page wins: say so and propose the change to the memory.
-- Nothing that costs money is started without a yes to that one item and its estimated cost: a Pod, an endpoint, a cluster, storage, a paid tool. The spend limit is zero until the user gives a number, and what was started is listed in the memory until it is stopped.
+- Nothing that costs money is started without a yes to that one item and its estimated cost: a Pod, an endpoint, a cluster, storage, a paid tool. The spend limit is zero until the user gives a number, and what was started is listed under Running costs in the memory until it is stopped.
 
 ## Memory
 
@@ -167,12 +167,13 @@ Things you decided once, so that the desk does not ask again.
 - Stale after: 2 working days when a partner waits on you. 7 days when you wait on a partner. 5 working days when you wait on someone inside the company. 30 days without contact for a partner whose Stage is Active.
 - Voice: (how you write to partners: greeting, sign-off, length, formal or first-name. The desk proposes this after it has read a few of your sent messages, and saves it once you confirm.)
 - Weekly update: (who gets it, where it goes, on which day. Until you say, the desk leaves the recipients as a marked gap.)
-- Never in a draft unless you gave it in the chat or it is in this memory or in the CRM: prices, discounts, capacity or availability promises, roadmap dates, service levels, contract terms.
+- Never in a draft unless you gave it in the chat or it is in this memory or in the CRM: prices, discounts, capacity or availability promises, roadmap dates, service levels, contract terms. A price, discount, credit or commission also needs a signed agreement or your own words.
 - Money buckets: Sourced, Influenced, Under review, Booked. (Write your own names and one line on what puts a deal in each. The desk never adds the buckets together.)
 - Unsigned deals: only inside a total, never by account, in any update or report.
 - Scorecard: (the lines that open your weekly update, in order. Until you write them, the desk uses: pipeline by bucket, the marketplace funnel by stage, co-sell referrals, private offers, partners on signed paper, intake, the state of the data. Write "not used" to leave the scorecard out.)
 - Active means: (what makes a signed partner active. Until you say, any referral, registered deal, joint work or meeting in the last 30 days.)
 - Spend limit for technical work: 0. (The desk starts nothing that costs money without your yes to that one item.)
+- Running costs: none. (Each thing the desk started that costs money, with its date and estimated cost, until it is stopped.)
 - (add your own)
 
 ## Scope

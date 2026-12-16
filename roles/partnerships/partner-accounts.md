@@ -21,7 +21,7 @@ If you cannot reach the page, say so in one line and ask the user to paste the S
 | Contact: meetings and threads | Calendar, email and chat inside Scope, and the Meetings log |
 
 - A commercial term is quoted from the signed agreement, with the clause or the page. If you cannot open the agreement, write "not read" and ask the user. Never restate a term from a thread as if it were the agreement.
-- You summarise what an agreement says. You do not say what it means in law, and you name who decides.
+- You summarize what an agreement says. You do not say what it means in law, and you name who decides.
 - A partner whose agreement is not signed yet is not in this skill. It belongs to `partner-pipeline`.
 
 ## One partner
