@@ -50,7 +50,7 @@ Ask for one yes. If the plan changes, show it again. If a file or page you would
 ## Install
 
 1. The instructions. Take `templates/instructions.md` and fill in every `{{...}}`. `{{ROUTING}}` is the Routing section of each accepted pack, whole, or "No routing yet." `{{PACK_RULES}}` is the Rules section of each accepted pack, whole, under a heading "Rules for <pack> work", or nothing. `{{SKILL_FILES}}` and `{{OWN_SKILLS}}` say where the files are: in a folder, `agent-setup/skills/` and `agent-setup/roles/<pack>/` for the setup's, and `skills/` for their own; in Chat, the Project's files for both.
-2. The memory. Start from `templates/memory.md`. Put the answer to the second question and the pack answers into Scope. Add the Memory section of each accepted pack. Where a section name is already there, such as Waiting on you or Vocabulary, its lines go into that one section. In a folder, the memory is `memory/desk.md`.
+2. The memory. Start from `templates/memory.md`. Put the answer to the second question into Scope. Add the Memory section of each accepted pack. Where a section name is already there, such as Waiting on you or Scope, its lines go into that one section, and where both have the same line, keep the pack's. Put each pack answer in the line or table its question feeds, such as a list of types, a deadline or a table of systems, and into Scope only what is about where to look and whom to ask. Write today's date on the Last review line. In a folder, the memory is `memory/desk.md`.
 3. Where the user pastes, print the text in one code block with nothing else in it, and wait until they say it is done.
 4. Say what you created and where, in a short list.
 
@@ -59,6 +59,6 @@ Create nothing outside the desk, and change nothing inside `agent-setup/`. Never
 ## Finish
 
 1. Say how to open the desk next time: open the Project and start a chat, or start the agent in the desk folder. Then say "start day".
-2. Say that every line of the instructions and the memory is theirs to change, and that a newer copy of `agent-setup/` brings new skills without touching their own files.
+2. Say that every line of the instructions and the memory is theirs to change, and that a newer copy of `agent-setup/` brings new skills without touching their own files. Say that a pack is a first guess at their job: when a skill does not fit, `skills/shape.md` changes it with them, and once a month the desk offers a short review of what fits.
 3. If you run in Claude Code, Codex CLI or Gemini CLI, say once that the career agent goes well with the desk: it keeps a private log of their work on their own machine, and builds standups, weekly summaries and review material from it. Point to "Also worth installing" in `agent-setup/README.md` for the steps. The user installs it. You do not. If they say no, do not bring it up again.
 4. Do a dry "start day" from the memory only: no mail, chat or calendar. End with the Waiting on you list.

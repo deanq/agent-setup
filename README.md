@@ -29,6 +29,7 @@ Start your agent there and say: "Read agent-setup/AGENTS.md and set me up."
 - `skills/setup.md`: the setup itself.
 - `skills/desk.md`: how the desk works every day: start day, end day, and the list of what is waiting on you.
 - `skills/make-role.md`: turns a task you keep doing by hand into a skill of your own.
+- `skills/shape.md`: changes the desk as your job shows what it needs: a skill that does not fit, a routing row, a memory section, and a short review once a month.
 - `skills/team.md`: how to grow one desk into a few sessions that run on a schedule, and when not to.
 - `roles/`: role packs. Each pack file says who it fits, adds rules and memory sections, and its folder holds its skills.
 - `templates/`: the instructions and the memory the setup fills in.
@@ -55,6 +56,8 @@ It needs `uv` on your machine and access to the `runpod/career-agent` repository
 ## What is yours
 
 After setup, your desk's instructions, its memory and any skill you make are yours. Change any line. This repository stays as it is.
+
+A role pack is a first guess at your job. When a skill does not fit, say to your desk: "Read skills/shape.md and change this with me." It makes your own copy of the skill and changes the copy, so an update of this repository never undoes your change.
 
 ## Updating
 

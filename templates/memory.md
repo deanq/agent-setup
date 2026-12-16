@@ -46,3 +46,17 @@ Your focus for the week and two to four goals in order of importance, each with 
 One entry per ongoing piece of work: what it is, where it stands and the next step. When the memory is a folder, an entry that grows long moves to a file of its own under `topics/`, and its line here names that file.
 
 - (nothing yet)
+
+## Desk changes
+
+How this desk differs from the setup it started from, and what to look at in the next review. Write "review not used" on the Last review line to switch the monthly review off.
+
+- Last review: (the date of the setup, then the date of each review)
+
+Changes, one line each: the date, what changed (a skill, a routing row, a memory section), and why, in your words.
+
+- (nothing yet)
+
+Notes for the next review, one line each: the date and what happened. The desk adds a line when you correct how a skill works, when a step could not be done, or when you say you did something by hand.
+
+- (nothing yet)
