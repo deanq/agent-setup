@@ -1,8 +1,3 @@
----
-name: account-book
-description: Account book sweep. Use for account status, health, usage and spend trend, renewals due, stale contacts, "who do I owe a reply", "start day" or a book review. Finds the next step per account.
----
-
 # Account book
 
 Find out, for every account in the book, who is waiting on whom, since when, what the usage and spend figures show, which dates are coming, and what the next step is.
@@ -13,7 +8,7 @@ You read and you report. You do not send, post, schedule or change anything outs
 
 ## Memory
 
-The record is the Notion page titled "Accounts desk" (the memory page). Read it first: the Accounts table, Waiting on you, Drafts outstanding, Decisions and conventions, Scope and Vocabulary.
+The record is the memory (called the memory page below). Read it first: the Accounts table, Waiting on you, Drafts outstanding, Decisions and conventions, Scope and Vocabulary.
 
 If you cannot reach the page, say so in one line and ask the user to paste the Accounts table or to name the accounts. At the end, give them the lines to add to the page by hand.
 

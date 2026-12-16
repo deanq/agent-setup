@@ -100,7 +100,7 @@ Build it from files first; wake a session only when its file cannot answer.
 
 1. Waiting on @@OWNER@@, from `state.md`.
 2. Due today: every "Next trigger" in `~/.claude/roles/topics/*.md` that falls today or is overdue.
-3. Roles: the morning or end-of-day lines they sent. If a standing role sent no morning line by 07:30 on a weekday, check `claude agents --json` for a blocked state and tell @@OWNER@@.
+3. Roles: the morning or end-of-day lines they sent. If a standing role sent no morning line by 07:30 on a work day (a day listed under `days` in the schedule that is not a holiday there), check `claude agents --json` for a blocked state and tell @@OWNER@@.
 4. Live topic sessions: one line each, from their topic file.
 
 `python3 <this skill>/scripts/sitrep.py <transcript.jsonl>` still reads a session's transcript when a file is not enough.
@@ -125,7 +125,7 @@ A session @@OWNER@@ opens himself (default name such as `myproject-61`) is a pee
 
 The window is set in `~/.claude/roles/schedule.json`; `~/.claude/roles/bin/work-hours` reports where now falls in it.
 
-- DQ runs no recurring crons. A one-off @@OWNER@@ asks for that would land outside the window moves to the next weekday 06:05, unless he names an exact time. Record every one-off under "Scheduled" in `state.md`.
+- DQ runs no recurring crons. A one-off @@OWNER@@ asks for that would land outside the window, or on a date listed under `holidays` in the schedule, moves to the next work day at 06:05, unless he names an exact time. Record every one-off under "Scheduled" in `state.md`.
 - Roles tick only inside the window. A watch runs after hours only with `after_hours: yes` in its file and a reason @@OWNER@@ gave.
 - **Stall escalation**: if one blocker stalls the roles for more than an hour inside the window (for example every `gh` call failing on authentication or a network rule), send @@OWNER@@ a direct message in the team chat with the blocker, what is stalled, and the fix. Once per blocker.
 

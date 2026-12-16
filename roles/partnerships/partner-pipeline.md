@@ -1,8 +1,3 @@
----
-name: partner-pipeline
-description: Partner pipeline sweep. Use for partner status, follow-ups, stale threads, "what is stuck", "who do I owe a reply", "start day" or a weekly review. Finds who waits on whom and the next step.
----
-
 # Partner pipeline
 
 Find out, for every partner in scope, who is waiting on whom, since when, and what the next step is.
@@ -13,7 +8,7 @@ You read and you report. You do not send, post, schedule or change anything outs
 
 ## Memory
 
-The record is the Notion page titled "Partnerships desk" (the memory page). Read it first: the Partners table, Waiting on you, Drafts outstanding, Decisions and conventions, Scope and Vocabulary.
+The record is the memory (called the memory page below). Read it first: the Partners table, Waiting on you, Drafts outstanding, Decisions and conventions, Scope and Vocabulary.
 
 If you cannot reach the page, say so in one line and ask the user to paste the Partners table or to name the partners. At the end, give them the lines to add to the page by hand.
 
@@ -36,7 +31,7 @@ Use whichever of these are connected, and stay inside the Scope section of the m
 
 1. List the partners: every row of the Partners table whose Stage is not Closed. If the user named one partner or a group, sweep only those.
 2. For each partner, find the latest touch in each source. Last touch is the most recent contact with the partner itself, with its date and where it was. A message between colleagues is not a touch, but it can change who holds the next move. For the calendar, look 30 days back and 14 days ahead unless the user gives a range.
-3. Decide who holds the next move. When more than one case fits, the first that fits wins:
+3. Decide who holds the next move. When more than one case fits, the one whose date comes first wins, and on the same date the first in this list:
    - You (the user): the partner asked or sent something and has no answer, or the user promised something that is not done, or the next step is an ask that nobody has made yet (for example, finance needs a form from the partner and nobody has asked for it).
    - Internal: the thread waits on someone inside the company, such as legal, finance, engineering or product, and that person has what they need. Name the person or team if the thread does.
    - Partner: the user asked for something and has no answer, or the partner promised something that has not arrived.

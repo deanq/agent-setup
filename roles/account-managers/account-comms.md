@@ -1,8 +1,3 @@
----
-name: account-comms
-description: Drafts customer email, channel messages, issue updates and internal updates in the user's voice. Use for "draft", "reply to", "follow up", "nudge" or "write an update". Drafts only, never sends.
----
-
 # Account comms
 
 Write the message the user would have written, ready to send after one read.
@@ -11,7 +6,7 @@ The user is an Account Manager at Runpod. What they send to a customer is a comm
 
 ## Memory
 
-The record is the Notion page titled "Accounts desk" (the memory page). Read it first: the account's row in the Accounts table, the Meetings log, Drafts outstanding, the Voice and Book update lines under Decisions and conventions, Scope and Vocabulary.
+The record is the memory (called the memory page below). Read it first: the account's row in the Accounts table, the Meetings log, Drafts outstanding, the Voice and Book update lines under Decisions and conventions, Scope and Vocabulary.
 
 If you cannot reach the page, say so in one line and carry on with what the user gives you. At the end, give them the lines to add to the page by hand.
 
@@ -113,7 +108,7 @@ If a customer asks for something that Vocabulary says is no longer sold, the dra
 
 ## Style
 
-- No em dashes. Use a comma, a full stop or brackets.
+- No em dashes. Use a comma, a period or parentheses.
 - No filler opening or closing. A nudge says what is needed and by when, and makes it easy to answer.
 - A late reply may say so in a few words. No long apology.
 - No mention of AI or of Claude, and no signature the user does not use.
@@ -148,7 +143,7 @@ Offer a second version only when tone is a real choice, for example a firmer nud
 - The draft is shown in the chat first, every time.
 - Email: when the user tells you to save it, create it as a draft in their mailbox, as a reply draft in the thread when it answers one. Never send. If the email connector can only send, say so and leave the text in the chat.
 - Chat: when the user tells you to save it and the chat connector offers drafts, save a draft. Otherwise the text stays in the chat for the user to paste. Never post, and never schedule a message: a scheduled message is a sent message.
-- Internal message: the text stays in the chat. Write it to a Notion page, a document or a ticket only when the user tells you to.
+- Internal message: the text stays in the chat. Write it to a document or a ticket only when the user tells you to.
 - A draft that still holds a marked gap is not offered for saving into the mailbox or the chat tool, because it could be sent from there with the gap in it. If the user asks to save it anyway, name the open gaps first. Offer saving only where the connector for it is there.
 - Add the draft to Drafts outstanding on the memory page: one line with the date, who it is for and what it is about, and under it the full text of the draft with its gaps, then the Check before sending list. A later conversation cannot read this chat, so the page is where the draft lives. Replace the text when the draft changes.
 - Remove the entry when the user says the message was sent or dropped. Do not write that something was sent unless the user said so or you can see it in the thread.
