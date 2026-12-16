@@ -36,7 +36,7 @@ Start your agent there and say: "Read agent-setup/AGENTS.md and set me up."
 
 ## When one desk is not enough
 
-Start with one desk. If a duty has to run while you are away, or one conversation can no longer hold the job, say to your desk: "Read skills/team.md and plan a team with me." It needs an agent that can run several sessions on your machine, such as Claude Code. The desk designs the sessions with you, starts every duty in shadow (it reports what it would have done and writes nothing), and creates nothing before you say yes.
+Start with one desk. If a duty has to run while you are away, or one conversation can no longer hold the job, say to your desk: "Read skills/team.md and plan a team with me." It needs an agent that can run several sessions on your machine, such as Claude Code. In the Cowork tab you can still have a check run on a schedule: say "Read skills/team.md and set up a scheduled check." The desk designs the sessions with you, starts every duty in shadow (it reports what it would have done and writes nothing), and creates nothing before you say yes.
 
 This repository also holds a worked example of the session you would talk to: an orchestrator for Claude Code with its scripts and five example roles. `python3 -B build_generic.py <output.md>` writes it as one document that you give to your Claude Code session.
 

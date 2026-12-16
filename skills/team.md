@@ -4,9 +4,30 @@ Grow one desk into a small team: a few sessions, each with one job, and one of t
 
 A session with one job is called a seat here. The seat the user talks to is the entry point.
 
-This needs an agent that can run several sessions on the user's machine and start work on a schedule, such as Claude Code. In a chat app, say so in one line: there the desk stays one conversation, and the rest of this file does not apply.
+A team needs an agent that can run several sessions on the user's machine and start work on a schedule, such as Claude Code. In the Claude app's Cowork tab, a team is not available but a scheduled check is: follow "In Cowork: a scheduled check" below, and the rest of this file does not apply. In the Chat tab, say so in one line: there the desk stays one conversation.
 
 You design with the user and you show a plan. You create nothing before one yes to the plan, as in `skills/setup.md`.
+
+## In Cowork: a scheduled check
+
+Cowork can run a task on a schedule: hourly, daily, weekly, on weekdays, or by hand. The user creates it under Scheduled in the sidebar. Each run is a session of its own, and the user reads its result there or in a notification on their phone. Check the app's own help before you promise a detail: it changes.
+
+Use it for one duty: a check that reads the desk's memory and reports what is due. It never changes the memory and it sends nothing. The desk stays the only writer.
+
+Where the memory is decides when the check can run. Tell the user which case they are in.
+
+- **The memory is in the desk folder.** The task must be given that folder. It then runs only while the computer is awake and the app is open. It covers a morning the user forgets to start the day. It does not cover time away.
+- **The memory is a page in a connected document tool.** The task reads the page through the connector and runs even when the computer is off. It covers time away. Before moving the memory there, the user confirms that the page may hold what the memory holds: refs, dates, system names and decisions. Moving it is a change under `skills/shape.md`.
+
+Some plans and organizations turn off running in the cloud or giving a task a folder. If an option is missing, say what it means for the check and do not look for a way around it.
+
+A connector set to always ask may make a run wait for the user, or finish without that tool. Say so when the check depends on one.
+
+Write the task's prompt with the user. Start from this and change only the names:
+
+> Read my desk memory (the desk folder, or the page named "Desk memory"). Change nothing and send nothing. List, one line each and the soonest first: each item with a due date inside the Warn ahead days or past due, each ask whose date has passed with no answer, and each other item past its date. If nothing is due, say "Nothing due." End with my Waiting on you list as it stands.
+
+The check starts as it is: it only reads, so it is already in shadow. Add a line to Desk changes with the task's name, its cadence and where the memory is. The user creates, pauses and deletes the task. You do not.
 
 ## First, whether to
 
