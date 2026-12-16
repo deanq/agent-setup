@@ -1,0 +1,37 @@
+{
+  "_about": "Copy to owner.local.json (ignored by git) and fill in. build.py stops without it.",
+  "literals": [
+    [
+      "(your chat user id)",
+      "@@OWNER_SLACK_ID@@"
+    ]
+  ],
+  "attribution_names": [
+    "(your first name)",
+    "(a colleague whose name appears in rule attributions)"
+  ],
+  "words": [
+    [
+      "\\b(your git handle)\\b",
+      "@@OWNER_GH@@"
+    ],
+    [
+      "\\b(your first name)\\b",
+      "@@OWNER@@"
+    ]
+  ],
+  "leaks": [
+    "(your first name)",
+    "(your git handle)",
+    "(your chat user id)",
+    "(any colleague named in your files)"
+  ],
+  "edits": {
+    "skills/role-dq/SKILL.md": [
+      [
+        "(exact text in your live file, matched once)",
+        "(its neutral replacement)"
+      ]
+    ]
+  }
+}

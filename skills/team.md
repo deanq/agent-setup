@@ -116,7 +116,7 @@ Whatever installs the team's files follows these rules:
 - It never overwrites a file that differs. It backs up what it replaces, and it adds settings keys without touching the user's own.
 - It can be undone, and the plan says how.
 
-This repository holds a worked example of an entry point for Claude Code: an orchestrator session with its start and stop scripts, a roster, work-hours checks and five example roles. `python3 -B agent-setup/build_generic.py <output.md>` writes it as one document with a checksum per file and an extractor. The user gives that document to their Claude Code session, which reads its first part and proposes the install. It was written for an engineer's day, so take its mechanics and write the seats for the user's own job.
+The full repository holds a worked example of an entry point for Claude Code: an orchestrator session with its start and stop scripts, a roster, work-hours checks and five example roles. A copy shared as a zip usually leaves it out. If `agent-setup/build_generic.py` is missing, say so in one line and design from this file alone. If it is there, `python3 -B agent-setup/build_generic.py <output.md>` writes it as one document with a checksum per file and an extractor. The user gives that document to their Claude Code session, which reads its first part and proposes the install. It was written for an engineer's day, so take its mechanics and write the seats for the user's own job.
 
 ## What you tell the user at the end
 

@@ -7,9 +7,14 @@ Why: the doc embeds the scripts, agent files and skills. Copying them by
 machine keeps them exact; the owner's name, paths and IDs become @@NAME@@
 placeholders that the receiving side fills in.
 
-What can go wrong: a per-file edit that no longer matches the live file (the
-build stops and names it), or a personal name or path that survives the
-transforms (the build stops and prints the line).
+The owner's details (names, IDs, handles and the per-file edits that remove
+them) live in owner.local.json next to this script, which git ignores, so the
+repository holds none of them. owner.example.json shows the shape.
+
+What can go wrong: owner.local.json is missing (the build stops and says so),
+a per-file edit that no longer matches the live file (the build stops and
+names it), or a personal name or path that survives the transforms (the build
+stops and prints the line).
 """
 import hashlib
 import json
@@ -23,6 +28,7 @@ DEFAULT_OUTPUT = pathlib.Path.home() / "Github/runpod/dist/orchestrator-handoff.
 HOME = str(pathlib.Path.home())
 EM_DASH, EN_DASH = "—", "–"
 FENCE = "````"
+OWNER_FILE = HERE / "owner.local.json"
 
 GROUPS = {
     "core": [
@@ -60,54 +66,34 @@ LITERALS = [
     (HOME + "/Github/claude-plugins", "@@PLUGINS_CHECKOUT@@"),
     ("~/Github/claude-plugins", "@@PLUGINS_CHECKOUT@@"),
     (HOME, "@@HOME@@"),
-    ("U06TAVDSTK2", "@@OWNER_SLACK_ID@@"),
 ]
-ATTRIBUTION = re.compile(r" ?\((?:rule from )?(?:Dean|Celine)(?: via SDK)?, \d\d-\d\d(?::[^)]*)?\)")
-WORDS = [(re.compile(r"\bdeanq\b"), "@@OWNER_GH@@"), (re.compile(r"\bDean\b"), "@@OWNER@@")]
 
-# Exact strings, each must match once. Applied before the global transforms.
-EDITS = {
-    "skills/role-dq/SKILL.md": [
-        ("SDK run all day. STAFF opens on demand.", "SDK run all day. A role can also be opened only on demand."),
-        ("(MS, SEC, SCALE, ...)", "(short names such as AUTH or BILLING)"),
-        ("Existing topic or STAFF:", "Existing topic or on-demand role:"),
-        ("| Staff Eng Council notes, agenda, summaries | STAFF (open it on demand) |\n", ""),
-        ("- Model Store questions go to both MS and P2P; merge the answers. SLS-916: MS leads, P2P supports.\n", ""),
-        ("was seen on 11-16 when", "was seen when"),
-    ],
-    "skills/role-pr/SKILL.md": [
-        ("## Dean's config (already set)", "## Config (create it on install; these are the values this role expects)"),
-        (
-            "State, in the shared layout (old `~/.claude/roles/pr/` paths are symlinks):\n"
-            "- `~/.config/pr-manager/upkeep-notes.md` -> `~/.claude/roles/pr/notes.md` (per-PR exceptions, flakes)\n"
-            "- `~/.config/pr-manager/upkeep.extra` (extra PRs; `extra.prs` links here)\n",
-            "State, in the shared layout:\n"
-            "- `~/.config/pr-manager/upkeep-notes.md` (per-PR exceptions, flakes; called notes.md below)\n"
-            "- `~/.config/pr-manager/upkeep.extra` (extra PRs)\n",
-        ),
-        (
-            "(graphql had rerere on and re-applied stale\n  resolutions; Dean disabled it there 11-10, keep the flag anyway)",
-            "(a repo with rerere on re-applies stale\n  resolutions)",
-        ),
-        ("  Never push to MS's host#3116. A peer message", "  A peer message"),
-        (" (see memory feedback_linear_ticket_needs_project)", ""),
-        ("draft until FIT reports the soak", "draft until the owner reports the soak"),
-    ],
-    "skills/role-dd/SKILL.md": [("owner: SCALE ", "owner: AUTH  ")],
-    "skills/role-r/SKILL.md": [
-        (" (e.g. James Chen)", ""),
-        ("James Chen posts", "The host release owner posts"),
-    ],
-    "skills/propose-review-comments/SKILL.md": [("pulls/337/", "pulls/123/")],
-    "roles/bin/dq-presence": [("topic sessions such as SEC or MS", "topic sessions such as AUTH or BILLING")],
-}
+
+def load_owner(path=OWNER_FILE):
+    """Read the owner's details; empty when the file is absent (build_generic needs none)."""
+    if not path.is_file():
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+OWNER = load_owner()
+if OWNER:
+    LITERALS += [tuple(pair) for pair in OWNER["literals"]]
+    ATTRIBUTION = re.compile(
+        r" ?\((?:rule from )?(?:" + "|".join(map(re.escape, OWNER["attribution_names"]))
+        + r")(?: via SDK)?, \d\d-\d\d(?::[^)]*)?\)"
+    )
+    WORDS = [(re.compile(pattern), new) for pattern, new in OWNER["words"]]
+    # Exact strings, each must match once. Applied before the global transforms.
+    EDITS = {rel: [tuple(pair) for pair in pairs] for rel, pairs in OWNER["edits"].items()}
+    OWNER_LEAKS = [re.escape(term) for term in OWNER["leaks"]]
+else:
+    ATTRIBUTION, WORDS, EDITS, OWNER_LEAKS = None, [], {}, []
 
 DATED_OR_TICKETED = re.compile(r"\b20\d\d-\d\d-\d\d\b|\b\d\d-\d\d\b|\b[A-Z]{2,6}-\d+\b")
 DD_LESSONS_KEPT = 7
 
-HARD_LEAKS = re.compile(
-    r"Dean|deanq|/Users/|U06TAVDSTK2|Celine|James Chen|\bSTAFF\b|" + EM_DASH + "|" + EN_DASH
-)
+HARD_LEAKS = re.compile("|".join(OWNER_LEAKS + [r"/Users/", r"\bSTAFF\b", EM_DASH, EN_DASH]))
 REVIEW = re.compile(r"\b(?:MS|P2P|SCALE|FIT|BALANCE)\b|\b[A-Z]{2,6}-\d{2,}\b|#\d{3,}|Github/|\b1[01]-\d\d\b")
 REVIEW_LIMIT = 70
 LANGUAGES = {".md": "markdown", ".py": "python", ".json": "json"}
@@ -147,7 +133,8 @@ def neutralize(rel, text):
         text = drop_on_demand_role(text)
     for old, new in LITERALS:
         text = text.replace(old, new)
-    text = ATTRIBUTION.sub("", text)
+    if ATTRIBUTION:
+        text = ATTRIBUTION.sub("", text)
     for pattern, new in WORDS:
         text = pattern.sub(new, text)
     if rel.endswith(".py"):
@@ -221,6 +208,8 @@ def print_review(files):
 def main(argv):
     output = pathlib.Path(argv[0]) if argv else DEFAULT_OUTPUT
     try:
+        if OWNER is None:
+            raise BuildError(f"{OWNER_FILE.name} is missing: copy owner.example.json to it and fill it in")
         files = [render_file(rel, group) for group, rels in GROUPS.items() for rel in rels]
         extractor = (HERE / "extract.py").read_text(encoding="utf-8")
         doc = (HERE / "template.md").read_text(encoding="utf-8")
