@@ -128,4 +128,4 @@ Notes for the next review, one line each: the date and what happened. The desk a
 - Never save a change the user has not seen in full. Never write over a file of the user's without showing what is there.
 - One change at a time. A review does not rewrite the desk.
 - A note for the next review says what happened. It never holds another person's data, and never a judgment on a colleague.
-- End with the numbered Waiting on you list, as the `desk` skill says.
+- End with the Waiting on you list, as the `desk` skill says.

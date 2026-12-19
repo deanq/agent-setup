@@ -87,9 +87,10 @@ These sections go into the desk's memory.
 ````markdown
 ## Waiting on you
 
-One decision or action per line. Each line starts with the date it was added and stays until you answer it or the work is done. The desk adds and removes lines, and so can you.
+One decision or action per line. Each line starts with its ID (W1, W2 and so on) and the date it was added, and stays until you answer it or the work is done. A line keeps its ID for as long as it is open, and the ID of a closed line is never given to another line, so you can answer by ID. A new line takes the number after the last one used. The desk adds and removes lines, and so can you. A line you add needs no ID. The desk gives it one.
 
-1. (nothing yet)
+- Last ID used: none
+- (nothing yet)
 
 ## Foundation
 

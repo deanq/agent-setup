@@ -16,7 +16,7 @@ One Claude Code session, named DQ, is the user's single entry point. The user ta
 It exists to solve three problems of running many long-lived sessions by hand:
 
 - **Context.** A session that lives for days fills its context and loses detail at each compaction. Here every session keeps its memory in a file and can be stopped and started fresh at any time.
-- **Attention.** The user stops switching between ten terminals. DQ ends every answer with one numbered list of the items that wait on the user, each with a recommendation.
+- **Attention.** The user stops switching between ten terminals. DQ ends every answer with one list of the items that wait on the user, each with a permanent ID and a recommendation.
 - **Cost.** A session exists only while there is something to build or decide. A parked topic is a file and costs nothing.
 
 There are three kinds of session:

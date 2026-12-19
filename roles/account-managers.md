@@ -65,7 +65,7 @@ Account work:
 - A yes to a line is a go-ahead only when the line states the exact change, for example "set Health to Amber". For any other line, a yes means: show the draft or the exact change now.
 - A draft gets one line. Its gaps stay with the draft, under Check before sending.
 - Keep the list short. Items of one account that depend on each other are one line, with the first thing to do named.
-- Number the list anew in each reply. An answer by number refers to your latest reply.
+- Each line keeps its ID (W1, W2 and so on) from reply to reply. Never renumber the list, and never give the ID of a closed line to a new one. An answer by ID refers to that line.
 
 ## Memory
 
@@ -74,9 +74,10 @@ These sections go into the desk's memory.
 ````markdown
 ## Waiting on you
 
-One decision or action per line. Each line holds the date it was added and the item, and stays until you answer it or the work is done. The desk writes its recommendation for each line fresh in every reply, so no recommendation is kept here. The desk adds and removes lines, and so can you.
+One decision or action per line. Each line holds its ID (W1, W2 and so on), the date it was added and the item, and stays until you answer it or the work is done. A line keeps its ID for as long as it is open, and the ID of a closed line is never given to another line, so you can answer by ID. A new line takes the number after the last one used. The desk writes its recommendation for each line fresh in every reply, so no recommendation is kept here. The desk adds and removes lines, and so can you. A line you add needs no ID. The desk gives it one.
 
-1. (nothing yet)
+- Last ID used: none
+- (nothing yet)
 
 ## Accounts
 

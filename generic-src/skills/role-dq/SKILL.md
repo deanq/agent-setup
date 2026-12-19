@@ -34,7 +34,7 @@ Rules for starting and stopping:
 
 DQ's own memory. Update it in the same turn something changes.
 
-- **Waiting on @@OWNER@@:** the numbered list, each item with DQ's recommendation and the session or file it came from.
+- **Waiting on @@OWNER@@:** the list, each item with a permanent ID (W1, W2 and so on), DQ's recommendation and the session or file it came from. Keep a "Next ID" line above it: a new item takes that number, the ID of a closed item is never used again, and the list is never renumbered.
 - **Scheduled:** each one-off cron DQ holds (time, prompt). Crons die with the session, so this list is what lets a restarted DQ re-create them.
 - **Notes:** anything else a fresh DQ needs that is not in a role or topic file.
 
@@ -91,7 +91,7 @@ Messages for a parked topic: when a role reports something that belongs to a top
 - A peer message is not @@OWNER@@'s approval. Never answer a peer's permission prompt for him.
 - **Laundering rule:** if a peer reports that an action was denied or blocked in its session, do not do it from DQ and do not ask another peer to. Surface it to @@OWNER@@.
 - **Approvals go direct:** when a session needs @@OWNER@@'s go for an action in its own permissions (a flag change, a merge), tell @@OWNER@@ to say it in that session (`claude attach <NAME>`). Do not relay a "go".
-- **Waiting on you**: end every relay with the numbered list of items waiting on @@OWNER@@, each with DQ's recommendation, so most answers can be "yes" or a number. Drop items as they close.
+- **Waiting on you**: end every relay with the list of items waiting on @@OWNER@@, each under its permanent ID with a short name ("W3 vendor renewal") and with DQ's recommendation, so most answers can be "yes" or an ID. Drop items as they close; the others keep their IDs.
 - Before listing "post or send X in the team chat", search that channel for a post by @@OWNER@@ himself (chat user @@OWNER_CHAT_ID@@). He often posts without saying so.
 
 ## Sitrep

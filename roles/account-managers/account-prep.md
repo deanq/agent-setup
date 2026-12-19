@@ -167,4 +167,4 @@ Proposed next steps (nothing is sent or written yet)
 - One customer's information never goes to another. The brief and the notes, which the user may save or paste elsewhere, do not name another account. The lines after them (the one-line mention of something urgent, the Waiting on you list) may.
 - No legal advice. Say what a contract or a thread states and name who decides.
 - Use Runpod product names as the Vocabulary section writes them.
-- End with the numbered Waiting on you list: the whole list from the memory page, each line with a recommendation. If nothing is waiting, write "Waiting on you: nothing."
+- End with the Waiting on you list, each line starting with its permanent ID (W1, W2 and so on, never renumbered): the whole list from the memory page, each line with a recommendation. If nothing is waiting, write "Waiting on you: nothing."

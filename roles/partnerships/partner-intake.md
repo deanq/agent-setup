@@ -65,9 +65,9 @@ Could not check
 Memory page: added four lines to Intake.
 
 Waiting on you
-1. Company A: send the handover to marketing. Recommend yes. The draft is under Drafts outstanding.
-2. Company B: add as Prospect and offer a call? Recommend yes. I can draft the reply.
-3. Company C: park with a short reply? Recommend yes. Draft on request.
+W1. Company A: send the handover to marketing. Recommend yes. The draft is under Drafts outstanding.
+W2. Company B: add as Prospect and offer a call? Recommend yes. I can draft the reply.
+W3. Company C: park with a short reply? Recommend yes. Draft on request.
 ```
 
 ## After the run
@@ -85,4 +85,4 @@ Update Intake on the memory page: one line per request with the date, who asked,
 - Never apply a Pending rule. Never mark a rule Approved unless the user says so in this chat.
 - Unknown stays unknown. Do not guess a company's size, funding or customers. Say where each fact came from.
 - Use Runpod product names as the Vocabulary section writes them.
-- End with the numbered Waiting on you list: the whole list from the memory page, each line with a recommendation. If nothing is waiting, write "Waiting on you: nothing."
+- End with the Waiting on you list, each line starting with its permanent ID (W1, W2 and so on, never renumbered): the whole list from the memory page, each line with a recommendation. If nothing is waiting, write "Waiting on you: nothing."

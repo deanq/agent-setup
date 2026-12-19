@@ -102,9 +102,9 @@ Could not check
 Memory page: updated Usage and spend, Open issues, Last touch, Next step and Waiting on for Accounts A to D, Usage and spend for Account E, and the Waiting on you list.
 
 Waiting on you
-1. 2027-01-20. Account A: send the usage breakdown. Recommend today. I can draft the cover note.
-2. 2027-01-20. Account E: set Health to Amber? Recommend yes: spend is down 24 percent month on month and the last contact was 2026-12-15.
-3. 2027-01-20. Account H: add to the Accounts table? Recommend yes if it is in your book.
+W1. 2027-01-20. Account A: send the usage breakdown. Recommend today. I can draft the cover note.
+W2. 2027-01-20. Account E: set Health to Amber? Recommend yes: spend is down 24 percent month on month and the last contact was 2026-12-15.
+W3. 2027-01-20. Account H: add to the Accounts table? Recommend yes if it is in your book.
 ```
 
 ## Nudges
@@ -122,7 +122,7 @@ Update the memory page: Usage and spend, Key date, Open issues, Last touch, Next
 - Due is a date that somebody gave for the step itself, in a thread or a meeting. A date by which the other side needs the result (their review on the 22nd, for example) is written with what it is, and your recommendation names an earlier day. If nobody gave a date, leave Due empty and recommend one in Waiting on you. Do not overwrite a Due that has passed: it stays until the step is done. An empty Due may be filled with a date that has already passed.
 - Waiting on holds one value. When more than one side owes something, write the first that fits in the order of step 3: You, Internal, Customer. Next step and Due belong to that same item. An older step that is still open stays in the Next step cell after the new one, in a few words.
 - Keep the Waiting on you list short. Items of one account that depend on each other are one line, with the first thing to do named.
-- On the page, each Waiting on you line starts with the date it was added. A line from an earlier conversation stays until the user answers it. When events have overtaken it, say so and recommend dropping it.
+- On the page, each Waiting on you line starts with its ID and the date it was added. A new line takes the number after Last ID used, and the ID of a closed line is never used again. A line from an earlier conversation stays until the user answers it. When events have overtaken it, say so and recommend dropping it.
 
 ## Rules
 
@@ -132,4 +132,4 @@ Update the memory page: Usage and spend, Key date, Open issues, Last touch, Next
 - Read only what Scope allows. A customer's name in an unrelated private thread is not a reason to quote that thread.
 - One customer's information never goes to another. The report is for the user alone and may name every account. Nothing from it goes into customer-facing text without the rules of `account-comms`.
 - Use Runpod product names as the Vocabulary section writes them. Quote the customer's own wording when it is unclear which product they mean.
-- End with the numbered Waiting on you list: the whole list from the memory page, each line with a recommendation. If nothing is waiting, write "Waiting on you: nothing."
+- End with the Waiting on you list, each line starting with its permanent ID (W1, W2 and so on, never renumbered): the whole list from the memory page, each line with a recommendation. If nothing is waiting, write "Waiting on you: nothing."

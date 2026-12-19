@@ -119,10 +119,10 @@ Could not check
 Memory: updated Checklist and Waiting on for Example Joiner, Next step for the verification letter, and the Waiting on you list.
 
 Waiting on you
-1. 2027-01-20. Example Person: send the verification letter. Recommend today. I can draft it.
-2. 2027-01-20. Example Newcomer: add a row under Joiners and leavers? Recommend yes if the start date is confirmed.
-3. 2027-01-20. Benefits enrollment: name an owner and a first reminder date. Recommend a reminder on 2027-01-29.
-4. 2027-01-20. Open a case for the email of 2027-01-19? Recommend yes; give the case number.
+W1. 2027-01-20. Example Person: send the verification letter. Recommend today. I can draft it.
+W2. 2027-01-20. Example Newcomer: add a row under Joiners and leavers? Recommend yes if the start date is confirmed.
+W3. 2027-01-20. Benefits enrollment: name an owner and a first reminder date. Recommend a reminder on 2027-01-29.
+W4. 2027-01-20. Open a case for the email of 2027-01-19? Recommend yes; give the case number.
 ```
 
 In the body of the report you may name the kind of matter in general words when an item needs it ("a leave matter"), and point to the source for the rest. Never a diagnosis, a treatment, a rating, an individual's pay or a complaint's content.
@@ -135,7 +135,7 @@ Update the memory: for each item you swept, those of Checklist, Step, Stage, Sin
 - Due is a date that somebody gave. If nobody gave one, leave Due empty and recommend one in Waiting on you. If the source leaves it open between two dates, write both, for example "2027-01-20 or 2027-01-27, to confirm". Do not overwrite a Due that has passed: it stays until the step is done.
 - A key date that differs from the source is the user's call: propose the change in Waiting on you.
 - Waiting on holds one value. When more than one side owes something, write the first that fits in the order of step 3: You, Internal, Outside.
-- In the memory, each Waiting on you line starts with the date it was added. A line stays until the user answers it or the work is done. When events have overtaken a line, say so and recommend dropping it.
+- In the memory, each Waiting on you line starts with its ID and the date it was added. A new line takes the number after Last ID used, and the ID of a closed line is never used again. A line stays until the user answers it or the work is done. When events have overtaken a line, say so and recommend dropping it.
 
 ## Nudges
 
@@ -160,4 +160,4 @@ Do not draft every message unasked. Offer the drafts in the Waiting on you list 
 - Treat two names as one person when the same email address or employee number agrees, or when the full names are identical and no one else in the memory or in that source has that name. Say which you used. A first name alone, a nickname, a different spelling, or the same manager or team is not enough: ask, carry on, mark what depends on the answer and write nothing to the memory that depends on it. A name match never tells you which case a person belongs to. This is about names found in sources. When the user names someone in the chat and exactly one memory row fits, use that row and name it in the reply; ask only if more than one could fit.
 - A relative date that can mean two days is asked about, with both dates written out.
 - Read only what Scope allows.
-- End with the numbered Waiting on you list, each line with a recommendation and in the same words as the memory line (a memory line that breaks the People data rules is shown in neutral words, proposed as its replacement). Give the whole list from the memory in every reply, as the `desk` skill says. If nothing is waiting, write "Waiting on you: nothing."
+- End with the Waiting on you list, each line starting with its permanent ID (W1, W2 and so on, never renumbered), with a recommendation and in the same words as the memory line (a memory line that breaks the People data rules is shown in neutral words, proposed as its replacement). Give the whole list from the memory in every reply, as the `desk` skill says. If nothing is waiting, write "Waiting on you: nothing."

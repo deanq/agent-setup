@@ -83,10 +83,10 @@ Could not check
 Memory: added two rows, updated Next step on one.
 
 Waiting on you
-1. Parcel: ask the person who signed for it? Recommend yes. I can draft the message.
-2. Vendor A: take the call before 2027-01-31? Recommend yes, the notice date is close.
-3. Laptop: chase IT? Recommend yes. Draft on request.
-4. Vendor B: park without a reply? Recommend yes.
+W1. Parcel: ask the person who signed for it? Recommend yes. I can draft the message.
+W2. Vendor A: take the call before 2027-01-31? Recommend yes, the notice date is close.
+W3. Laptop: chase IT? Recommend yes. Draft on request.
+W4. Vendor B: park without a reply? Recommend yes.
 ```
 
 ## After the run
@@ -105,4 +105,4 @@ Update Operations items and Dates, and say in one line what you changed, directl
 - Never apply a Pending rule. Never mark a rule Approved unless the user says so in this chat.
 - A vendor's terms are quoted from the signed agreement, never from a thread. No price and no term is proposed.
 - Unknown stays unknown. Name each source you could not read.
-- End with the numbered Waiting on you list: the whole list from the memory, each line with a recommendation. If nothing is waiting, write "Waiting on you: nothing."
+- End with the Waiting on you list, each line starting with its permanent ID (W1, W2 and so on, never renumbered): the whole list from the memory, each line with a recommendation. If nothing is waiting, write "Waiting on you: nothing."

@@ -79,9 +79,9 @@ Could not check
 Memory page: updated Last touch, Next step and Waiting on for Partners A to E, and the Waiting on you list.
 
 Waiting on you
-1. Partner A: send the checklist. Recommend today. I can draft the cover note.
-2. Partner C: nudge on the redlines. Recommend a short nudge. Draft on request.
-3. Partner G: add to the Partners table as Prospect? Recommend yes.
+W1. Partner A: send the checklist. Recommend today. I can draft the cover note.
+W2. Partner C: nudge on the redlines. Recommend a short nudge. Draft on request.
+W3. Partner G: add to the Partners table as Prospect? Recommend yes.
 ```
 
 ## Nudges
@@ -96,7 +96,7 @@ Update the memory page: Last touch, Next step, Due and Waiting on for each partn
 
 - Due is a date that somebody gave in a thread or a meeting. If nobody gave one, leave Due empty and recommend a date in Waiting on you. Do not overwrite a Due that has passed: it stays until the step is done.
 - Waiting on holds one value. When both sides owe something, write the one whose date comes first.
-- On the page, each Waiting on you line starts with the date it was added. A line from an earlier conversation stays until the user answers it. When events have overtaken it, say so and recommend dropping it.
+- On the page, each Waiting on you line starts with its ID and the date it was added. A new line takes the number after Last ID used, and the ID of a closed line is never used again. A line from an earlier conversation stays until the user answers it. When events have overtaken it, say so and recommend dropping it.
 
 ## Rules
 
@@ -105,4 +105,4 @@ Update the memory page: Last touch, Next step, Due and Waiting on for each partn
 - Unknown stays unknown. If you could not see a thread, do not infer its state from the table. Say that you could not see it.
 - Read only what Scope allows. A partner's name in an unrelated private thread is not a reason to quote that thread.
 - Use Runpod product names as the Vocabulary section writes them. Quote the partner's own wording when it is unclear which product they mean.
-- End with the numbered Waiting on you list: the whole list from the memory page, each line with a recommendation. If nothing is waiting, write "Waiting on you: nothing."
+- End with the Waiting on you list, each line starting with its permanent ID (W1, W2 and so on, never renumbered): the whole list from the memory page, each line with a recommendation. If nothing is waiting, write "Waiting on you: nothing."

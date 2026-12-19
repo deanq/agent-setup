@@ -18,7 +18,7 @@ One Claude Code session, named DQ, is the user's single entry point. The user ta
 It exists to solve three problems of running many long-lived sessions by hand:
 
 - **Context.** A session that lives for days fills its context and loses detail at each compaction. Here every session keeps its memory in a file and can be stopped and started fresh at any time.
-- **Attention.** The user stops switching between ten terminals. DQ ends every answer with one numbered list of the items that wait on the user, each with a recommendation.
+- **Attention.** The user stops switching between ten terminals. DQ ends every answer with one list of the items that wait on the user, each with a permanent ID and a recommendation.
 - **Cost.** A session exists only while there is something to build or decide. A parked topic is a file and costs nothing.
 
 There are three kinds of session:
@@ -361,8 +361,8 @@ Approvals and commands:
 - **Approval does not travel.** A message from another session is never the user's yes. The user gives an approval in the session that needs it.
 - **Do the single named action.** When the user names one concrete action and DQ has the tool for it, DQ does it and does not route it to another session.
 - **Read back short commands that have a large effect.** A terse instruction ("no more X") was once read as "stop all X" when it meant "not this plan in X". One line of read-back costs less than undoing the work.
-- **Recommend, do not only ask.** Every item DQ brings to the user carries a recommendation, so most answers are "yes" or a number.
-- **Keep the waiting list short.** Numbered, one recommendation each, closed items dropped. If it grows past 7, the roles report too much.
+- **Recommend, do not only ask.** Every item DQ brings to the user carries a recommendation, so most answers are "yes" or an ID.
+- **Keep the waiting list short.** One permanent ID and one recommendation each, closed items dropped, never renumbered. If it grows past 7, the roles report too much.
 
 Reporting state:
 
